@@ -24,6 +24,9 @@
       --accent-gold: #B68F54;
       --accent-gold-light: #FBF5EB;
 
+      --accent-olive: #5B8266;
+      --accent-olive-light: #EBF3ED;
+
       --shadow-sm: 0 1px 3px rgba(58, 50, 48, 0.07);
     }
 
@@ -118,6 +121,7 @@
 
     .text-sage { color: var(--accent-sage); }
     .text-terracotta { color: var(--accent-terracotta); }
+    .text-olive { color: var(--accent-olive); }
 
     .controls-compact {
       display: flex;
@@ -215,7 +219,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 14px;
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       max-height: calc(100dvh - 84px);
       display: flex;
       flex-direction: column;
@@ -270,11 +274,12 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
       gap: 6px;
-      max-height: 185px;
+      max-height: 195px;
       overflow-y: auto;
       padding: 2px 0;
     }
     .ch-checkbox-item {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -289,10 +294,33 @@
       transition: all 0.12s;
       text-align: center;
     }
+    .ch-checkbox-item.ch-mastered {
+      border-color: rgba(91, 130, 102, 0.55);
+      background-color: var(--accent-olive-light);
+    }
     .ch-checkbox-item.checked {
       background-color: var(--accent-sage);
       border-color: var(--accent-sage);
       color: #FFFFFF;
+    }
+    .ch-status-mark {
+      position: absolute;
+      top: 1px;
+      right: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .ch-status-mark.mark-mastered {
+      color: var(--accent-olive);
+    }
+    .ch-status-mark.mark-seen {
+      color: var(--accent-terracotta);
+    }
+    .ch-checkbox-item.checked .ch-status-mark {
+      color: #FFFFFF;
+      opacity: 0.92;
     }
 
     .freq-slider-row {
@@ -324,7 +352,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .filter-match-count {
       font-size: 12px;
@@ -436,6 +465,9 @@
     }
     .overview-item.high-risk {
       border-left: 4px solid var(--accent-terracotta);
+    }
+    .overview-item.mastered-item {
+      border-left: 4px solid var(--accent-olive);
     }
 
     .overview-he-box {
@@ -687,16 +719,20 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
-      max-width: 540px;
+      max-width: 560px;
       background-color: #FFFFFF;
       border: 2px solid var(--accent-sage);
       border-radius: 16px;
       padding: 12px 16px;
-      box-shadow: 0 10px 28px rgba(58, 50, 48, 0.2);
+      box-shadow: 0 10px 28px rgba(58, 50, 48, 0.22);
       z-index: 50;
       display: none;
       flex-direction: column;
       gap: 8px;
+    }
+    .complete-banner.pass-complete {
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
     }
     .complete-banner.show {
       display: flex;
@@ -713,6 +749,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .complete-title {
@@ -723,11 +760,28 @@
       align-items: center;
       gap: 6px;
     }
+    .complete-banner.pass-complete .complete-title {
+      color: var(--accent-gold);
+    }
 
     .complete-stats {
       font-size: 12px;
       color: var(--ink-muted);
+      font-weight: 600;
     }
+
+    .complete-perfect-row {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent-olive-light);
+      color: var(--accent-olive);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .complete-perfect-row.show { display: flex; }
 
     .complete-wrong-row {
       display: none;
@@ -736,8 +790,10 @@
       gap: 4px;
       background-color: var(--accent-terracotta-light);
       border-radius: 8px;
-      padding: 5px 8px;
+      padding: 6px 8px;
       font-size: 11px;
+      max-height: 92px;
+      overflow-y: auto;
     }
     .complete-wrong-row.show { display: flex; }
 
@@ -761,6 +817,7 @@
     .complete-actions {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .complete-actions button {
       flex: 1;
@@ -876,15 +933,6 @@
       resize: vertical;
       line-height: 1.45;
     }
-    .fb-setup-box {
-      background-color: var(--bg-parchment);
-      border: 1px dashed var(--border-strong);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 11px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
   </style>
 </head>
 <body>
@@ -895,9 +943,9 @@
         <h1 class="app-title" id="app-title">聖經希伯來文初階｜連連看</h1>
       </div>
       <div class="stats-compact">
-        <span class="pill">進度 <strong id="round-progress">0/8</strong></span>
-        <span class="pill">熟練 <strong id="stat-mastered" class="text-sage">0</strong>/<span id="stat-total">0</span></span>
-        <span class="pill">高風險 <strong id="stat-wrong" class="text-terracotta">0</strong></span>
+        <span class="pill" title="目前畫面配對進度">本組 <strong id="round-progress">0/8</strong></span>
+        <span class="pill" title="目前所選範圍整輪不重複進度">本輪 <strong id="pass-progress" class="text-sage">0/0</strong></span>
+        <span class="pill" title="尚待消除的高風險錯題數">待加強 <strong id="stat-wrong" class="text-terracotta">0</strong></span>
         <span class="pill" id="stat-timer">00:00</span>
       </div>
     </div>
@@ -940,6 +988,7 @@
       <div class="filter-section">
         <div class="filter-section-title">
           <span>快捷範圍</span>
+          <span style="font-size:11px;font-weight:500;color:var(--ink-muted);">設定會自動記憶於本機</span>
         </div>
         <div class="quick-presets">
           <button type="button" class="preset-chip" data-preset="all">全部</button>
@@ -952,7 +1001,9 @@
         </div>
         <div class="filter-section-title" style="margin-top:4px;">
           <span>章節</span>
-          <span style="font-size:11px;font-weight:500;color:var(--ink-muted);">點擊數字可自由複選</span>
+          <span style="font-size:11px;font-weight:500;color:var(--ink-muted);">
+            <strong class="text-olive">✓</strong> 已全熟練 ｜ <strong class="text-terracotta">•</strong> 已刷完尚有錯題
+          </span>
         </div>
         <div id="chapter-checkbox-grid" class="chapter-grid"></div>
       </div>
@@ -978,9 +1029,14 @@
 
       <div class="filter-footer">
         <span id="filter-preview-count" class="filter-match-count">符合條件：0 詞</span>
-        <button id="btn-apply-filter" type="button" class="btn-next" style="padding:7px 16px;font-size:13px;">
-          套用並開始練習 →
-        </button>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="btn-reset-pass" type="button" class="btn-ghost" title="將目前範圍重新洗牌，從 0 開始新的一輪">
+            ↺ 重洗本輪
+          </button>
+          <button id="btn-apply-filter" type="button" class="btn-next" style="padding:7px 14px;font-size:13px;">
+            套用範圍 →
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1013,16 +1069,22 @@
 
   <div id="complete-banner" class="complete-banner">
     <div class="complete-top">
-      <div class="complete-title">✓ 本組全數完成！</div>
+      <div class="complete-title" id="complete-title-text">✓ 本組全數完成！</div>
       <div class="complete-stats" id="complete-stats-text">耗時 00:00｜失誤 0 次</div>
     </div>
+    <div id="complete-perfect-row" class="complete-perfect-row">
+      ✨ 零失誤完美通關！本輪所有單詞皆一次連對！
+    </div>
     <div id="complete-wrong-row" class="complete-wrong-row">
-      <span style="color:var(--accent-terracotta);font-weight:700;">本組錯題：</span>
+      <span id="complete-wrong-label" style="color:var(--accent-terracotta);font-weight:700;">本組錯題：</span>
       <div id="complete-wrong-chips" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
     </div>
     <div class="complete-actions">
       <button id="btn-banner-wrong" type="button" class="btn-ghost" style="display:none;justify-content:center;border-color:var(--accent-terracotta);color:var(--accent-terracotta);">
-        錯題優先練習
+        🎯 只重練本輪錯題
+      </button>
+      <button id="btn-banner-scope" type="button" class="btn-ghost" style="display:none;justify-content:center;">
+        📚 更換範圍
       </button>
       <button id="btn-banner-next" type="button" class="btn-next">
         繼續下一組 →
@@ -1037,14 +1099,19 @@
         <button id="btn-close-modal" type="button" class="btn-ghost">關閉 ✕</button>
       </div>
       <div class="modal-body">
+        <div id="modal-stat-summary" style="background:var(--bg-parchment);border:1px solid var(--border-soft);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span>全書已熟練：<strong id="stat-mastered" class="text-olive">0</strong> / <span id="stat-total">0</span> 詞</span>
+          <span>待加強錯題：<strong id="modal-stat-wrong" class="text-terracotta">0</strong> 詞</span>
+        </div>
+
         <div style="font-size:12px;color:var(--ink-muted);line-height:1.5;">
-          所有錯題次數與熟練度均儲存在您的瀏覽器本機（<code>localStorage</code>），每位同學互不干擾。更換裝置或清除快取前，建議匯出 JSON 備份。
+          作答紀錄、上次選擇的章節範圍與刷題進度均自動儲存在您的瀏覽器本機（<code>localStorage</code>）。更換裝置或清除快取前，建議匯出 JSON 備份。
         </div>
 
         <div>
-          <div style="font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;">
-            <span>高風險錯題排行（依風險分數排序）</span>
-            <span style="font-size:11px;color:var(--ink-muted);">風險 = 錯×2 - 對×0.5 + 7日內×1.5</span>
+          <div style="font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;">
+            <span>待加強錯題排行</span>
+            <span style="font-size:11px;color:var(--ink-muted);">錯1次 +1｜無失誤連對2次即消除（每次 -0.5）</span>
           </div>
           <div id="risk-list" class="risk-list"></div>
         </div>
@@ -1125,19 +1192,28 @@
       const STORAGE_KEY = "bh_vocab_progress_v1";
       const PAIRS_PER_ROUND = 8;
       const OVERVIEW_PAGE_SIZE = 20;
-      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
       const state = {
         vocabulary: [],
         vocabMap: new Map(),
         allChapters: [],
         selectedChapters: new Set(),
+        savedChapters: null,
         wrongPriorityOnly: false,
         minFreq: 0,
         mode: "line",
         showTranslit: true,
         showFreq: true,
         statsMap: {},
+        deck: {
+          scopeKey: "",
+          customMode: null, // null | "deck_mistakes"
+          totalWordIds: [],
+          completedWordIds: [],
+          passWrongIds: [],
+          passMistakes: 0,
+          passSeconds: 0
+        },
         currentWords: [],
         matchedIds: new Set(),
         roundWrongIds: new Set(),
@@ -1154,8 +1230,10 @@
       const elMastered = document.getElementById("stat-mastered");
       const elTotal = document.getElementById("stat-total");
       const elWrong = document.getElementById("stat-wrong");
+      const elModalWrong = document.getElementById("modal-stat-wrong");
       const elTimer = document.getElementById("stat-timer");
       const elRoundProgress = document.getElementById("round-progress");
+      const elPassProgress = document.getElementById("pass-progress");
       const elScopeSummary = document.getElementById("scope-summary-label");
       const elScopeTrigger = document.getElementById("btn-scope-trigger");
 
@@ -1163,24 +1241,18 @@
       const elLineSvg = document.getElementById("line-svg");
       const elColHebrew = document.getElementById("col-hebrew");
       const elColChinese = document.getElementById("col-chinese");
-      const elGridStage = document.getElementById("grid-stage");
-      const elGridBoard = document.getElementById("grid-board");
       const elOvStage = document.getElementById("overview-stage");
       const elOvGrid = document.getElementById("overview-grid");
 
       function getRiskScore(wordId) {
         const rec = state.statsMap[wordId];
         if (!rec) return 0;
+        if (typeof rec.risk_points === "number") {
+          return Math.max(0, Number(rec.risk_points.toFixed(2)));
+        }
         const wrong = rec.wrong_count || 0;
         const right = rec.right_count || 0;
-        let recentBonus = 0;
-        if (rec.last_wrong_at) {
-          const ts = Date.parse(rec.last_wrong_at);
-          if (!Number.isNaN(ts) && (Date.now() - ts) <= SEVEN_DAYS_MS) {
-            recentBonus = 1.5;
-          }
-        }
-        return Number((wrong * 2 - right * 0.5 + recentBonus).toFixed(2));
+        return Math.min(3, Math.max(0, Number((wrong * 1 - right * 0.5).toFixed(2))));
       }
 
       function ensureStatRecord(wordId) {
@@ -1188,11 +1260,27 @@
           state.statsMap[wordId] = {
             wrong_count: 0,
             right_count: 0,
+            risk_points: 0,
             last_wrong_at: null,
             confused_with: []
           };
+        } else if (typeof state.statsMap[wordId].risk_points !== "number") {
+          state.statsMap[wordId].risk_points = getRiskScore(wordId);
         }
         return state.statsMap[wordId];
+      }
+
+      function migrateStatsMap(rawStats) {
+        if (!rawStats || typeof rawStats !== "object") return {};
+        Object.keys(rawStats).forEach(id => {
+          const r = rawStats[id];
+          if (r && typeof r === "object" && typeof r.risk_points !== "number") {
+            const w = r.wrong_count || 0;
+            const c = r.right_count || 0;
+            r.risk_points = Math.min(3, Math.max(0, Number((w * 1 - c * 0.5).toFixed(2))));
+          }
+        });
+        return rawStats;
       }
 
       function loadStorage() {
@@ -1200,8 +1288,44 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed.stats === "object" && parsed.stats !== null) {
-            state.statsMap = parsed.stats;
+          if (!parsed || typeof parsed !== "object") return;
+
+          if (parsed.stats && typeof parsed.stats === "object") {
+            state.statsMap = migrateStatsMap(parsed.stats);
+          }
+
+          if (parsed.prefs && typeof parsed.prefs === "object") {
+            const p = parsed.prefs;
+            if (Array.isArray(p.selectedChapters) && p.selectedChapters.length > 0) {
+              state.savedChapters = p.selectedChapters.map(String);
+            }
+            if (typeof p.wrongPriorityOnly === "boolean") {
+              state.wrongPriorityOnly = p.wrongPriorityOnly;
+            }
+            if (typeof p.minFreq === "number" && p.minFreq >= 0) {
+              state.minFreq = p.minFreq;
+            }
+            if (typeof p.showTranslit === "boolean") {
+              state.showTranslit = p.showTranslit;
+            }
+            if (typeof p.showFreq === "boolean") {
+              state.showFreq = p.showFreq;
+            }
+            if (p.mode === "line" || p.mode === "overview") {
+              state.mode = p.mode;
+            }
+          }
+
+          if (parsed.deck && typeof parsed.deck === "object" && Array.isArray(parsed.deck.totalWordIds)) {
+            state.deck = {
+              scopeKey: String(parsed.deck.scopeKey || ""),
+              customMode: parsed.deck.customMode === "deck_mistakes" ? "deck_mistakes" : null,
+              totalWordIds: parsed.deck.totalWordIds.slice(),
+              completedWordIds: Array.isArray(parsed.deck.completedWordIds) ? parsed.deck.completedWordIds.slice() : [],
+              passWrongIds: Array.isArray(parsed.deck.passWrongIds) ? parsed.deck.passWrongIds.slice() : [],
+              passMistakes: Number(parsed.deck.passMistakes) || 0,
+              passSeconds: Number(parsed.deck.passSeconds) || 0
+            };
           }
         } catch (e) {}
       }
@@ -1210,9 +1334,18 @@
         updateHeaderStats();
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            schema_version: 1,
+            schema_version: 2,
             updated_at: new Date().toISOString(),
-            stats: state.statsMap
+            stats: state.statsMap,
+            prefs: {
+              selectedChapters: Array.from(state.selectedChapters),
+              wrongPriorityOnly: state.wrongPriorityOnly,
+              minFreq: state.minFreq,
+              showTranslit: state.showTranslit,
+              showFreq: state.showFreq,
+              mode: state.mode
+            },
+            deck: state.deck
           }));
         } catch (e) {}
       }
@@ -1230,9 +1363,10 @@
             highRiskCount += 1;
           }
         });
-        elTotal.textContent = state.vocabulary.length;
-        elMastered.textContent = masteredCount;
-        elWrong.textContent = highRiskCount;
+        if (elTotal) elTotal.textContent = state.vocabulary.length;
+        if (elMastered) elMastered.textContent = masteredCount;
+        if (elWrong) elWrong.textContent = highRiskCount;
+        if (elModalWrong) elModalWrong.textContent = highRiskCount;
       }
 
       let toastTimer = null;
@@ -1255,6 +1389,12 @@
         return copy;
       }
 
+      function formatDuration(totalSec) {
+        const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        return m + ":" + s;
+      }
+
       function startTimer() {
         stopTimer();
         state.seconds = 0;
@@ -1273,12 +1413,11 @@
       }
 
       function renderTimer() {
-        const m = String(Math.floor(state.seconds / 60)).padStart(2, "0");
-        const s = String(state.seconds % 60).padStart(2, "0");
-        elTimer.textContent = m + ":" + s;
+        elTimer.textContent = formatDuration(state.seconds);
       }
 
       function formatChaptersCompact(chSet) {
+        if (state.deck.customMode === "deck_mistakes") return "🎯 本輪錯題重練";
         if (state.wrongPriorityOnly) return "🔥 錯題優先";
         if (chSet.size === 0 || chSet.size === state.allChapters.length) {
           return "全部章節";
@@ -1323,7 +1462,57 @@
         });
       }
 
+      function getScopeSignature(poolLength) {
+        const sortedCh = Array.from(state.selectedChapters).sort((a, b) => Number(a) - Number(b)).join(",");
+        return "ch:" + sortedCh + "|freq:" + state.minFreq + "|wrong:" + (state.wrongPriorityOnly ? "1" : "0") + "|n:" + poolLength;
+      }
+
+      function getChapterStatus(chKey) {
+        const words = state.vocabulary.filter(w => String(w.ch) === String(chKey));
+        if (words.length === 0) return "none";
+        let practicedCount = 0;
+        let masteredCount = 0;
+        words.forEach(w => {
+          const rec = state.statsMap[w.id];
+          if (rec && ((rec.right_count || 0) > 0 || (rec.wrong_count || 0) > 0)) {
+            practicedCount += 1;
+            if ((rec.right_count || 0) > 0 && getRiskScore(w.id) <= 0) {
+              masteredCount += 1;
+            }
+          }
+        });
+        if (masteredCount === words.length) return "mastered";
+        if (practicedCount === words.length) return "seen";
+        return "none";
+      }
+
+      function updateChapterBadges() {
+        const gridEl = document.getElementById("chapter-checkbox-grid");
+        if (!gridEl) return;
+        gridEl.querySelectorAll(".ch-checkbox-item").forEach(item => {
+          const ch = item.dataset.ch;
+          const status = getChapterStatus(ch);
+          item.classList.toggle("ch-mastered", status === "mastered");
+          let mark = item.querySelector(".ch-status-mark");
+          if (status === "none") {
+            if (mark) mark.remove();
+          } else {
+            if (!mark) {
+              mark = document.createElement("span");
+              item.appendChild(mark);
+            }
+            mark.className = "ch-status-mark " + (status === "mastered" ? "mark-mastered" : "mark-seen");
+            mark.textContent = status === "mastered" ? "✓" : "•";
+          }
+        });
+      }
+
       function updateScopeSummaryButton() {
+        if (state.deck.customMode === "deck_mistakes") {
+          elScopeSummary.textContent = "🎯 本輪錯題重練 (" + state.deck.totalWordIds.length + "詞)";
+          elScopeTrigger.classList.add("active-filter");
+          return;
+        }
         const matched = getMatchingWords(state.selectedChapters, state.wrongPriorityOnly, state.minFreq);
         const chText = formatChaptersCompact(state.selectedChapters);
         const freqText = state.minFreq > 0 ? (" · ≥" + state.minFreq + "次") : "";
@@ -1347,6 +1536,12 @@
           return Number(a) - Number(b);
         });
 
+        state.selectedChapters.clear();
+        if (Array.isArray(state.savedChapters) && state.savedChapters.length > 0) {
+          state.savedChapters.forEach(k => {
+            if (state.allChapters.includes(k)) state.selectedChapters.add(k);
+          });
+        }
         if (state.selectedChapters.size === 0) {
           state.allChapters.forEach(k => state.selectedChapters.add(k));
         }
@@ -1371,6 +1566,7 @@
           gridEl.appendChild(btn);
         });
 
+        updateChapterBadges();
         syncFilterModalState();
         updateScopeSummaryButton();
       }
@@ -1381,6 +1577,7 @@
           const ch = item.dataset.ch;
           item.classList.toggle("checked", state.selectedChapters.has(ch));
         });
+        updateChapterBadges();
 
         document.getElementById("freq-min-label").textContent = state.minFreq;
         const slider = document.getElementById("input-freq-slider");
@@ -1426,7 +1623,7 @@
 
         if (pool.length === 0) {
           if (state.wrongPriorityOnly) {
-            showToast("目前沒有符合條件的高風險錯題！已切回所選章節全部單詞");
+            showToast("目前沒有符合條件的待加強錯題！已切回所選章節全部單詞");
             state.wrongPriorityOnly = false;
             pool = getMatchingWords(state.selectedChapters, false, state.minFreq);
           }
@@ -1447,25 +1644,55 @@
         return pool;
       }
 
-      function selectWordsForRound() {
-        const pool = getFilteredPool();
-        const limit = Math.min(PAIRS_PER_ROUND, pool.length);
-
-        if (state.wrongPriorityOnly) {
-          const topCandidates = pool.slice(0, Math.max(limit, Math.min(pool.length, limit * 2)));
-          const chosen = shuffle(topCandidates).slice(0, limit);
-          return chosen.sort((a, b) => getRiskScore(b.id) - getRiskScore(a.id));
-        }
-
-        const highRisk = shuffle(pool.filter(w => getRiskScore(w.id) > 0))
-          .sort((a, b) => getRiskScore(b.id) - getRiskScore(a.id));
-        const unpracticed = shuffle(pool.filter(w => !state.statsMap[w.id]));
-        const mastered = shuffle(pool.filter(w => state.statsMap[w.id] && getRiskScore(w.id) <= 0));
-
-        return highRisk.concat(unpracticed, mastered).slice(0, limit);
+      function buildFreshDeck(pool, sig) {
+        const orderedIds = state.wrongPriorityOnly
+          ? pool.map(w => w.id)
+          : shuffle(pool).map(w => w.id);
+        state.deck = {
+          scopeKey: sig,
+          customMode: null,
+          totalWordIds: orderedIds,
+          completedWordIds: [],
+          passWrongIds: [],
+          passMistakes: 0,
+          passSeconds: 0
+        };
       }
 
-      function startNewRound() {
+      function ensureDeckReady(forceReset) {
+        if (state.deck.customMode === "deck_mistakes" && !forceReset) {
+          state.deck.totalWordIds = state.deck.totalWordIds.filter(id => state.vocabMap.has(id));
+          state.deck.completedWordIds = state.deck.completedWordIds.filter(id => state.vocabMap.has(id));
+          if (state.deck.totalWordIds.length > 0 && state.deck.completedWordIds.length < state.deck.totalWordIds.length) {
+            return;
+          }
+          state.deck.customMode = null;
+        }
+
+        const pool = getFilteredPool();
+        const sig = getScopeSignature(pool.length);
+        const poolIdSet = new Set(pool.map(w => w.id));
+
+        if (!forceReset && state.deck.scopeKey === sig && state.deck.totalWordIds.length > 0) {
+          state.deck.totalWordIds = state.deck.totalWordIds.filter(id => poolIdSet.has(id));
+          state.deck.completedWordIds = state.deck.completedWordIds.filter(id => poolIdSet.has(id));
+          if (state.deck.totalWordIds.length > 0 && state.deck.completedWordIds.length < state.deck.totalWordIds.length) {
+            return;
+          }
+        }
+
+        buildFreshDeck(pool, sig);
+      }
+
+      function selectWordsForRound(forceResetDeck) {
+        ensureDeckReady(Boolean(forceResetDeck));
+        const doneSet = new Set(state.deck.completedWordIds);
+        const remainingIds = state.deck.totalWordIds.filter(id => !doneSet.has(id));
+        const chosenIds = remainingIds.slice(0, PAIRS_PER_ROUND);
+        return chosenIds.map(id => state.vocabMap.get(id)).filter(Boolean);
+      }
+
+      function startNewRound(forceResetDeck) {
         document.getElementById("complete-banner").classList.remove("show");
         state.locked = false;
         state.selected = null;
@@ -1473,22 +1700,37 @@
         state.roundWrongIds.clear();
         state.roundMistakes = 0;
         state.connections = [];
-        updateScopeSummaryButton();
 
         if (state.mode === "overview") {
           state.ovPage = 0;
+          updateScopeSummaryButton();
+          saveStorage();
           renderOverviewPage();
           return;
         }
 
-        state.currentWords = selectWordsForRound();
+        state.currentWords = selectWordsForRound(forceResetDeck);
+        updateScopeSummaryButton();
         updateRoundProgress();
+        saveStorage();
         renderBoard();
         startTimer();
       }
 
       function updateRoundProgress() {
         elRoundProgress.textContent = state.matchedIds.size + "/" + state.currentWords.length;
+        if (state.deck.totalWordIds.length > 0) {
+          elPassProgress.textContent = state.deck.completedWordIds.length + "/" + state.deck.totalWordIds.length;
+        } else {
+          elPassProgress.textContent = "0/0";
+        }
+      }
+
+      function syncToggleUI() {
+        document.getElementById("translit-dot").classList.toggle("off", !state.showTranslit);
+        document.getElementById("freq-dot").classList.toggle("off", !state.showFreq);
+        document.getElementById("btn-mode-line").classList.toggle("active", state.mode === "line");
+        document.getElementById("btn-mode-overview").classList.toggle("active", state.mode === "overview");
       }
 
       function renderBoard() {
@@ -1613,15 +1855,23 @@
         const start = state.ovPage * OVERVIEW_PAGE_SIZE;
         const pageItems = pool.slice(start, start + OVERVIEW_PAGE_SIZE);
 
-        elRoundProgress.textContent = (start + 1) + "-" + (start + pageItems.length) + "/" + pool.length;
+        const masteredInPool = pool.filter(w => {
+          const r = state.statsMap[w.id];
+          return r && (r.right_count || 0) > 0 && getRiskScore(w.id) <= 0;
+        }).length;
+
+        elRoundProgress.textContent = (start + 1) + "-" + (start + pageItems.length);
+        elPassProgress.textContent = masteredInPool + "/" + pool.length;
         document.getElementById("ov-page-info").textContent =
-          "第 " + (state.ovPage + 1) + " / " + totalPages + " 頁（共 " + pool.length + " 詞）";
+          "第 " + (state.ovPage + 1) + " / " + totalPages + " 頁（共 " + pool.length + " 詞｜已熟練 " + masteredInPool + " 詞）";
 
         elOvGrid.innerHTML = "";
         pageItems.forEach(w => {
           const item = document.createElement("div");
+          const rec = state.statsMap[w.id];
           const score = getRiskScore(w.id);
-          item.className = "overview-item" + (score > 0 ? " high-risk" : "");
+          const isMastered = rec && (rec.right_count || 0) > 0 && score <= 0;
+          item.className = "overview-item" + (score > 0 ? " high-risk" : (isMastered ? " mastered-item" : ""));
           const heAltHtml = formatHeAltDisplay(w.he_alt);
           const stemLabel = getVerbStemLabel(w);
           const stemPart = stemLabel ? (" · " + stemLabel) : "";
@@ -1696,8 +1946,12 @@
         if (!state.roundWrongIds.has(wordId)) {
           const rec = ensureStatRecord(wordId);
           rec.right_count = (rec.right_count || 0) + 1;
+          rec.risk_points = Math.max(0, Number(((rec.risk_points || 0) - 0.5).toFixed(2)));
         }
-        saveStorage();
+
+        if (!state.deck.completedWordIds.includes(wordId)) {
+          state.deck.completedWordIds.push(wordId);
+        }
 
         first.el.classList.remove("selected");
         second.el.classList.remove("selected");
@@ -1713,25 +1967,40 @@
 
         if (state.matchedIds.size === state.currentWords.length) {
           stopTimer();
-          setTimeout(openCompleteBanner, 280);
+          state.deck.passSeconds = (state.deck.passSeconds || 0) + state.seconds;
+          saveStorage();
+          updateChapterBadges();
+          setTimeout(openCompleteBanner, 260);
+        } else {
+          saveStorage();
         }
       }
 
       function handleMismatch(first, second) {
         state.locked = true;
         state.roundMistakes += 1;
+        state.deck.passMistakes = (state.deck.passMistakes || 0) + 1;
         const nowIso = new Date().toISOString();
 
         state.roundWrongIds.add(first.id);
         state.roundWrongIds.add(second.id);
 
+        const boardIds = new Set(state.currentWords.map(w => w.id));
+        [first.id, second.id].forEach(id => {
+          if (boardIds.has(id) && !state.deck.passWrongIds.includes(id)) {
+            state.deck.passWrongIds.push(id);
+          }
+        });
+
         const recA = ensureStatRecord(first.id);
         recA.wrong_count = (recA.wrong_count || 0) + 1;
+        recA.risk_points = Math.min(6, Number(((recA.risk_points || 0) + 1).toFixed(2)));
         recA.last_wrong_at = nowIso;
         if (!recA.confused_with.includes(second.id)) recA.confused_with.push(second.id);
 
         const recB = ensureStatRecord(second.id);
         recB.wrong_count = (recB.wrong_count || 0) + 1;
+        recB.risk_points = Math.min(6, Number(((recB.risk_points || 0) + 1).toFixed(2)));
         recB.last_wrong_at = nowIso;
         if (!recB.confused_with.includes(first.id)) recB.confused_with.push(first.id);
 
@@ -1811,43 +2080,105 @@
       }
 
       function openCompleteBanner() {
-        document.getElementById("complete-stats-text").textContent =
-          "耗時 " + elTimer.textContent + "｜失誤 " + state.roundMistakes + " 次";
-
+        const banner = document.getElementById("complete-banner");
+        const titleEl = document.getElementById("complete-title-text");
+        const statsEl = document.getElementById("complete-stats-text");
+        const perfectRow = document.getElementById("complete-perfect-row");
         const wrongRow = document.getElementById("complete-wrong-row");
+        const wrongLabel = document.getElementById("complete-wrong-label");
         const chipsBox = document.getElementById("complete-wrong-chips");
         const btnWrong = document.getElementById("btn-banner-wrong");
+        const btnScope = document.getElementById("btn-banner-scope");
+        const btnNext = document.getElementById("btn-banner-next");
 
-        if (state.roundWrongIds.size > 0) {
-          wrongRow.classList.add("show");
-          btnWrong.style.display = "inline-flex";
-          chipsBox.innerHTML = "";
-          state.roundWrongIds.forEach(id => {
-            const w = state.vocabMap.get(id);
-            if (!w) return;
-            const chip = document.createElement("span");
-            chip.className = "wrong-pill";
-            chip.innerHTML = '<span class="wrong-pill-he">' + w.he + '</span><span>' + w.zh + '</span>';
-            chipsBox.appendChild(chip);
-          });
-        } else {
-          wrongRow.classList.remove("show");
+        const totalDeck = state.deck.totalWordIds.length;
+        const doneDeck = state.deck.completedWordIds.length;
+        const remainingCount = Math.max(0, totalDeck - doneDeck);
+        const isPassComplete = remainingCount === 0;
+        const wasMistakeRetry = state.deck.customMode === "deck_mistakes";
+
+        banner.classList.toggle("pass-complete", isPassComplete);
+
+        if (!isPassComplete) {
+          titleEl.textContent = "✓ 本組完成！（本輪進度 " + doneDeck + " / " + totalDeck + " 詞）";
+          statsEl.textContent = "本組耗時 " + elTimer.textContent + "｜失誤 " + state.roundMistakes + " 次";
+          perfectRow.classList.remove("show");
           btnWrong.style.display = "none";
+          btnScope.style.display = "none";
+          btnNext.textContent = "繼續下一組（剩 " + remainingCount + " 詞）→";
+
+          if (state.roundWrongIds.size > 0) {
+            wrongRow.classList.add("show");
+            wrongLabel.textContent = "本組曾錯：";
+            chipsBox.innerHTML = "";
+            state.roundWrongIds.forEach(id => {
+              const w = state.vocabMap.get(id);
+              if (!w) return;
+              const chip = document.createElement("span");
+              chip.className = "wrong-pill";
+              chip.innerHTML = '<span class="wrong-pill-he">' + w.he + '</span><span>' + w.zh + '</span>';
+              chipsBox.appendChild(chip);
+            });
+          } else {
+            wrongRow.classList.remove("show");
+          }
+        } else {
+          const passWrongCount = state.deck.passWrongIds.length;
+          const cleanCount = Math.max(0, totalDeck - passWrongCount);
+          const accPct = totalDeck > 0 ? Math.round((cleanCount / totalDeck) * 100) : 100;
+
+          if (wasMistakeRetry) {
+            titleEl.textContent = passWrongCount === 0
+              ? "🏆 太棒了！本輪錯題已全數消滅！"
+              : ("✓ 錯題重練完成！（剩 " + passWrongCount + " 詞待加強）");
+          } else {
+            titleEl.textContent = "🎉 本範圍 " + totalDeck + " 詞已全部連完一輪！";
+          }
+
+          statsEl.textContent =
+            "總耗時 " + formatDuration(state.deck.passSeconds || state.seconds) +
+            "｜一次連對 " + cleanCount + "/" + totalDeck + " (" + accPct + "%)";
+
+          if (passWrongCount > 0) {
+            perfectRow.classList.remove("show");
+            wrongRow.classList.add("show");
+            wrongLabel.textContent = "本輪錯題 (" + passWrongCount + "詞)：";
+            chipsBox.innerHTML = "";
+            state.deck.passWrongIds.forEach(id => {
+              const w = state.vocabMap.get(id);
+              if (!w) return;
+              const chip = document.createElement("span");
+              chip.className = "wrong-pill";
+              chip.innerHTML = '<span class="wrong-pill-he">' + w.he + '</span><span>' + w.zh + '</span>';
+              chipsBox.appendChild(chip);
+            });
+            btnWrong.style.display = "inline-flex";
+            btnWrong.textContent = "🎯 只重練本輪錯題 (" + passWrongCount + " 詞)";
+            btnScope.style.display = "none";
+          } else {
+            wrongRow.classList.remove("show");
+            perfectRow.classList.add("show");
+            btnWrong.style.display = "none";
+            btnScope.style.display = "inline-flex";
+          }
+
+          btnNext.textContent = wasMistakeRetry ? "↻ 回到原範圍新的一輪" : "↻ 重新洗牌再刷一輪";
         }
 
-        document.getElementById("complete-banner").classList.add("show");
+        banner.classList.add("show");
       }
 
       function renderRiskModal() {
+        updateHeaderStats();
         const listEl = document.getElementById("risk-list");
         listEl.innerHTML = "";
         const ranked = state.vocabulary
           .map(w => ({ word: w, score: getRiskScore(w.id), rec: state.statsMap[w.id] }))
-          .filter(item => item.rec && (item.rec.wrong_count > 0 || item.score > 0))
+          .filter(item => item.rec && item.score > 0)
           .sort((a, b) => b.score - a.score);
 
         if (ranked.length === 0) {
-          listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:16px;">目前尚無錯題紀錄，繼續保持！</div>';
+          listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:16px;">目前沒有待加強的高風險錯題，太棒了！</div>';
           return;
         }
 
@@ -1860,18 +2191,31 @@
             .map(cw => cw.he)
             .slice(0, 3)
             .join("、");
+          const neededClean = Math.ceil(score / 0.5);
 
           row.innerHTML =
             '<div style="display:flex;align-items:center;gap:8px;">' +
               '<span style="font-family:\'SBL Hebrew\',serif;font-size:18px;font-weight:700;">' + word.he + '</span>' +
               '<span>' + word.zh + '</span>' +
             '</div>' +
-            '<div style="text-align:right;font-size:11px;color:var(--ink-muted);">' +
-              '<strong style="color:var(--accent-terracotta);">風險 ' + score + '</strong>（錯' + (rec.wrong_count || 0) + '/對' + (rec.right_count || 0) + '）' +
+            '<div style="text-align:right;font-size:11px;color:var(--ink-muted);flex-shrink:0;">' +
+              '<strong style="color:var(--accent-terracotta);">再對 ' + neededClean + ' 次消除</strong>（錯' + (rec.wrong_count || 0) + '/對' + (rec.right_count || 0) + '）' +
               (confusedNames ? '<br/>易混淆：' + confusedNames : '') +
             '</div>';
           listEl.appendChild(row);
         });
+      }
+
+      function applyScopeFromModal(forceResetDeck) {
+        if (state.selectedChapters.size === 0) {
+          showToast("請至少勾選一個章節！");
+          return false;
+        }
+        const wasMistakesMode = state.deck.customMode === "deck_mistakes";
+        state.deck.customMode = null;
+        document.getElementById("filter-popover").classList.remove("show");
+        startNewRound(Boolean(forceResetDeck || wasMistakesMode));
+        return true;
       }
 
       function initEvents() {
@@ -1885,17 +2229,16 @@
         });
         filterPopover.addEventListener("click", function (e) {
           if (e.target === filterPopover) {
-            filterPopover.classList.remove("show");
-            startNewRound();
+            applyScopeFromModal(false);
           }
         });
         document.getElementById("btn-apply-filter").addEventListener("click", function () {
-          if (state.selectedChapters.size === 0) {
-            showToast("請至少勾選一個章節！");
-            return;
+          applyScopeFromModal(false);
+        });
+        document.getElementById("btn-reset-pass").addEventListener("click", function () {
+          if (applyScopeFromModal(true)) {
+            showToast("已重新洗牌，從第 1 組開始新的一輪！");
           }
-          filterPopover.classList.remove("show");
-          startNewRound();
         });
 
         const PRESET_MAP = {
@@ -1953,9 +2296,8 @@
 
         function setMode(mode) {
           state.mode = mode;
-          btnLine.classList.toggle("active", mode === "line");
-          btnOv.classList.toggle("active", mode === "overview");
-          startNewRound();
+          syncToggleUI();
+          startNewRound(false);
         }
 
         btnLine.addEventListener("click", () => setMode("line"));
@@ -1963,7 +2305,8 @@
 
         document.getElementById("btn-translit").addEventListener("click", function () {
           state.showTranslit = !state.showTranslit;
-          document.getElementById("translit-dot").classList.toggle("off", !state.showTranslit);
+          syncToggleUI();
+          saveStorage();
           document.querySelectorAll(".translit-text, .overview-tr").forEach(el => {
             el.classList.toggle("hidden", !state.showTranslit);
           });
@@ -1972,7 +2315,8 @@
 
         document.getElementById("btn-freq-toggle").addEventListener("click", function () {
           state.showFreq = !state.showFreq;
-          document.getElementById("freq-dot").classList.toggle("off", !state.showFreq);
+          syncToggleUI();
+          saveStorage();
           document.querySelectorAll(".freq-badge, .overview-freq").forEach(el => {
             el.classList.toggle("hidden", !state.showFreq);
           });
@@ -1983,9 +2327,20 @@
           if (state.mode === "overview") {
             state.ovPage += 1;
             renderOverviewPage();
-          } else {
-            startNewRound();
+            return;
           }
+          // 若本組尚有未配對單詞便按「下一組」，將未配對單詞移至本輪牌組尾端稍後再考
+          const doneSet = new Set(state.deck.completedWordIds);
+          const skippedOnBoard = state.currentWords
+            .map(w => w.id)
+            .filter(id => !doneSet.has(id));
+          if (skippedOnBoard.length > 0 && state.deck.totalWordIds.length > skippedOnBoard.length) {
+            const skipSet = new Set(skippedOnBoard);
+            state.deck.totalWordIds = state.deck.totalWordIds
+              .filter(id => !skipSet.has(id))
+              .concat(shuffle(skippedOnBoard));
+          }
+          startNewRound(false);
         });
 
         document.getElementById("btn-ov-prev").addEventListener("click", function () {
@@ -1997,10 +2352,39 @@
           renderOverviewPage();
         });
 
-        document.getElementById("btn-banner-next").addEventListener("click", startNewRound);
+        document.getElementById("btn-banner-next").addEventListener("click", function () {
+          const isPassComplete = state.deck.completedWordIds.length >= state.deck.totalWordIds.length;
+          if (isPassComplete) {
+            state.deck.customMode = null;
+            startNewRound(true);
+          } else {
+            startNewRound(false);
+          }
+        });
+
         document.getElementById("btn-banner-wrong").addEventListener("click", function () {
-          state.wrongPriorityOnly = true;
-          startNewRound();
+          const retryIds = state.deck.passWrongIds.filter(id => state.vocabMap.has(id));
+          if (retryIds.length === 0) {
+            startNewRound(true);
+            return;
+          }
+          state.deck = {
+            scopeKey: state.deck.scopeKey,
+            customMode: "deck_mistakes",
+            totalWordIds: shuffle(retryIds),
+            completedWordIds: [],
+            passWrongIds: [],
+            passMistakes: 0,
+            passSeconds: 0
+          };
+          saveStorage();
+          startNewRound(false);
+        });
+
+        document.getElementById("btn-banner-scope").addEventListener("click", function () {
+          document.getElementById("complete-banner").classList.remove("show");
+          syncFilterModalState();
+          filterPopover.classList.add("show");
         });
 
         const modal = document.getElementById("data-modal");
@@ -2129,8 +2513,18 @@
         document.getElementById("btn-export-json").addEventListener("click", function () {
           const payload = {
             app: "Biblical Hebrew Vocab Matcher",
+            schema_version: 2,
             exported_at: new Date().toISOString(),
-            stats: state.statsMap
+            stats: state.statsMap,
+            prefs: {
+              selectedChapters: Array.from(state.selectedChapters),
+              wrongPriorityOnly: state.wrongPriorityOnly,
+              minFreq: state.minFreq,
+              showTranslit: state.showTranslit,
+              showFreq: state.showFreq,
+              mode: state.mode
+            },
+            deck: state.deck
           };
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
           const url = URL.createObjectURL(blob);
@@ -2140,7 +2534,7 @@
           a.download = "bh_vocab_backup_" + dateTag + ".json";
           a.click();
           URL.revokeObjectURL(url);
-          showToast("已下載學習紀錄備份 JSON！");
+          showToast("已下載學習紀錄與設定備份 JSON！");
         });
 
         const inputImport = document.getElementById("input-import-file");
@@ -2155,11 +2549,26 @@
               if (!data || typeof data.stats !== "object") {
                 throw new Error("格式不符");
               }
-              state.statsMap = data.stats;
+              state.statsMap = migrateStatsMap(data.stats);
+              if (data.prefs && Array.isArray(data.prefs.selectedChapters)) {
+                state.selectedChapters.clear();
+                data.prefs.selectedChapters.map(String).forEach(k => {
+                  if (state.allChapters.includes(k)) state.selectedChapters.add(k);
+                });
+                if (state.selectedChapters.size === 0) {
+                  state.allChapters.forEach(k => state.selectedChapters.add(k));
+                }
+              }
+              if (data.deck && Array.isArray(data.deck.totalWordIds)) {
+                state.deck = data.deck;
+              } else {
+                state.deck.scopeKey = "";
+              }
               saveStorage();
+              updateChapterBadges();
               renderRiskModal();
-              startNewRound();
-              showToast("成功匯入學習紀錄！");
+              startNewRound(false);
+              showToast("成功匯入學習紀錄與進度！");
             } catch (err) {
               showToast("匯入失敗：請確認為有效的備份 JSON 檔");
             } finally {
@@ -2185,9 +2594,12 @@
             resetConfirm = false;
             btnResetAll.textContent = "重設全部紀錄";
             state.statsMap = {};
+            state.deck.scopeKey = "";
+            state.deck.customMode = null;
             saveStorage();
+            updateChapterBadges();
             renderRiskModal();
-            startNewRound();
+            startNewRound(true);
             showToast("已清除所有本機學習統計");
           }
         });
@@ -2199,6 +2611,7 @@
 
       async function bootstrap() {
         loadStorage();
+        syncToggleUI();
         initEvents();
 
         try {
@@ -2221,7 +2634,7 @@
           elLoading.style.display = "none";
           buildFilterModalUI();
           updateHeaderStats();
-          startNewRound();
+          startNewRound(false);
         } catch (err) {
           elLoading.innerHTML =
             '<div style="font-size:15px;font-weight:700;color:var(--accent-terracotta);">無法載入 vocab.json</div>' +
