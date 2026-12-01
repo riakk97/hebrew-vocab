@@ -9,114 +9,65 @@
       --bg-parchment: #F3ECEA;
       --bg-bar: #E5D4D0;
       --bg-card: #FFFFFF;
-      --bg-card-hover: #FAF6F5;
       --border-soft: #D6C3BE;
       --border-strong: #B69F99;
       --ink-main: #3A3230;
       --ink-muted: #7A6E6B;
-
       --accent-terracotta: #B97A72;
       --accent-terracotta-light: #F9ECEA;
-
       --accent-sage: #5E7D91;
       --accent-sage-light: #EAF0F4;
-
       --accent-gold: #B68F54;
       --accent-gold-light: #FBF5EB;
-
       --accent-olive: #5B8266;
       --accent-olive-light: #EBF3ED;
-
       --shadow-sm: 0 1px 3px rgba(58, 50, 48, 0.07);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100dvh;
-      max-height: 100dvh;
-      overflow: hidden;
-      background-color: var(--bg-parchment);
-      color: var(--ink-main);
+      margin: 0; padding: 0; width: 100%; height: 100dvh; max-height: 100dvh;
+      overflow: hidden; background-color: var(--bg-parchment); color: var(--ink-main);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-      display: flex;
-      flex-direction: column;
-      user-select: none;
+      display: flex; flex-direction: column; user-select: none;
+    }
+
+    body[data-translit="0"] .translit-text,
+    body[data-translit="0"] .overview-tr,
+    body[data-freq="0"] .freq-badge,
+    body[data-freq="0"] .overview-freq {
+      display: none;
     }
 
     header {
-      flex-shrink: 0;
-      background-color: var(--bg-bar);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 6px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 20;
+      flex-shrink: 0; background-color: var(--bg-bar); border-bottom: 1px solid var(--border-soft);
+      padding: 6px 10px; display: flex; flex-direction: column; gap: 6px; z-index: 20;
     }
 
     .bar-row {
-      max-width: 1080px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      max-width: 1080px; width: 100%; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
 
-    .title-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
+    .title-group { display: flex; align-items: center; gap: 6px; min-width: 0; }
 
     .logo-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background-color: var(--accent-sage);
-      color: #FFFFFF;
-      font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif;
-      font-size: 16px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 7px; background-color: var(--accent-sage); color: #FFFFFF;
+      font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif; font-size: 16px; font-weight: bold;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .app-title {
-      font-size: clamp(13px, 3.6vw, 16px);
-      font-weight: 700;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: clamp(13px, 3.6vw, 16px); font-weight: 700; margin: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .stats-compact {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .stats-compact { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
     .pill {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 7px;
-      padding: 2px 7px;
-      font-size: clamp(11px, 2.8vw, 12px);
-      font-weight: 600;
-      white-space: nowrap;
+      background-color: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 7px;
+      padding: 2px 7px; font-size: clamp(11px, 2.8vw, 12px); font-weight: 600; white-space: nowrap;
     }
 
     .text-sage { color: var(--accent-sage); }
@@ -124,504 +75,187 @@
     .text-olive { color: var(--accent-olive); }
 
     .controls-compact {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+      display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none;
     }
     .controls-compact::-webkit-scrollbar { display: none; }
 
     select, button {
-      font-family: inherit;
-      font-size: clamp(11px, 2.9vw, 13px);
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+      font-family: inherit; font-size: clamp(11px, 2.9vw, 13px); border-radius: 8px;
+      cursor: pointer; white-space: nowrap; transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
     }
 
     .segmented {
-      display: inline-flex;
-      background-color: #D7C3BE;
-      padding: 2px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      flex-shrink: 0;
+      display: inline-flex; background-color: #D7C3BE; padding: 2px;
+      border-radius: 8px; border: 1px solid var(--border-strong); flex-shrink: 0;
     }
-
     .segmented button {
-      border: none;
-      background: transparent;
-      color: var(--ink-main);
-      padding: 3px 8px;
-      font-weight: 600;
-      border-radius: 6px;
+      border: none; background: transparent; color: var(--ink-main);
+      padding: 3px 8px; font-weight: 600; border-radius: 6px;
     }
-
-    .segmented button.active {
-      background-color: var(--ink-main);
-      color: #FFFFFF;
-    }
+    .segmented button.active { background-color: var(--ink-main); color: #FFFFFF; }
 
     .btn-ghost {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      color: var(--ink-main);
-      padding: 4px 8px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      background-color: var(--bg-card); border: 1px solid var(--border-strong); color: var(--ink-main);
+      padding: 4px 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
     }
+    .btn-ghost.active-filter { border-color: var(--accent-sage); background-color: var(--accent-sage-light); }
 
-    .btn-ghost.active-filter {
-      border-color: var(--accent-sage);
-      background-color: var(--accent-sage-light);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent-sage);
-    }
-    .dot.off { background-color: #B4A7A4; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--accent-sage); }
+    body[data-translit="0"] #translit-dot,
+    body[data-freq="0"] #freq-dot { background-color: #B4A7A4; }
 
     .btn-next {
-      background-color: var(--accent-sage);
-      border: 1px solid var(--accent-sage);
-      color: #FFFFFF;
-      padding: 4px 9px;
-      font-weight: 700;
-      flex-shrink: 0;
+      background-color: var(--accent-sage); border: 1px solid var(--accent-sage);
+      color: #FFFFFF; padding: 4px 9px; font-weight: 700; flex-shrink: 0;
     }
     .btn-next:active { transform: scale(0.96); }
 
-    /* Popover Panel for Multi-Chapter & Frequency Filter */
-    .filter-popover-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(58, 50, 48, 0.25);
-      z-index: 65;
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 68px 12px 16px 12px;
+    /* Unified Modal & Top Popover System */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(58, 50, 48, 0.4); z-index: 70;
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .filter-popover-backdrop.show {
-      display: flex;
+    .modal-backdrop.popover-top {
+      background: rgba(58, 50, 48, 0.25); z-index: 65;
+      align-items: flex-start; padding: 68px 12px 16px 12px;
     }
-    .filter-popover-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 490px;
-      max-height: calc(100dvh - 84px);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 12px 32px rgba(58, 50, 48, 0.24);
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 16px;
+      width: 100%; max-width: 490px; max-height: 85dvh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(58, 50, 48, 0.25);
+    }
+    .popover-top .modal-card {
+      border-radius: 14px; max-height: calc(100dvh - 84px);
       animation: popDown 0.16s ease-out;
     }
     @keyframes popDown {
       from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .filter-section {
-      padding: 12px 14px;
+
+    .modal-header {
+      background: var(--bg-bar); padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
-    .filter-section-title {
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--ink-main);
-    }
-    .quick-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .modal-header h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .modal-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+
+    .filter-section { padding: 12px 14px; border-bottom: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
+    .filter-section-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; color: var(--ink-main); }
+    .quick-presets { display: flex; flex-wrap: wrap; gap: 6px; }
     .preset-chip {
-      background-color: var(--bg-parchment);
-      border: 1px solid var(--border-strong);
-      color: var(--ink-main);
-      padding: 4px 9px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
+      background-color: var(--bg-parchment); border: 1px solid var(--border-strong);
+      color: var(--ink-main); padding: 4px 9px; border-radius: 7px; font-size: 12px; font-weight: 600;
     }
-    .preset-chip.active {
-      background-color: var(--accent-sage);
-      border-color: var(--accent-sage);
-      color: #FFFFFF;
-    }
-    .preset-chip.wrong-chip.active {
-      background-color: var(--accent-terracotta);
-      border-color: var(--accent-terracotta);
-      color: #FFFFFF;
-    }
+    .preset-chip.active { background-color: var(--accent-sage); border-color: var(--accent-sage); color: #FFFFFF; }
+    .preset-chip.wrong-chip.active { background-color: var(--accent-terracotta); border-color: var(--accent-terracotta); color: #FFFFFF; }
+
     .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
-      gap: 6px;
-      max-height: 195px;
-      overflow-y: auto;
-      padding: 2px 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 6px; max-height: 195px; overflow-y: auto; padding: 2px 0;
     }
     .ch-checkbox-item {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background-color: var(--bg-parchment);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 7px 6px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.12s;
-      text-align: center;
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 4px;
+      background-color: var(--bg-parchment); border: 1.5px solid var(--border-soft);
+      border-radius: 8px; padding: 7px 6px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.12s; text-align: center;
     }
-    .ch-checkbox-item.ch-mastered {
-      border-color: rgba(91, 130, 102, 0.55);
-      background-color: var(--accent-olive-light);
-    }
-    .ch-checkbox-item.checked {
-      background-color: var(--accent-sage);
-      border-color: var(--accent-sage);
-      color: #FFFFFF;
-    }
-    .ch-status-mark {
-      position: absolute;
-      top: 1px;
-      right: 4px;
-      font-size: 9.5px;
-      font-weight: 800;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .ch-status-mark.mark-mastered {
-      color: var(--accent-olive);
-    }
-    .ch-status-mark.mark-seen {
-      color: var(--accent-terracotta);
-    }
-    .ch-checkbox-item.checked .ch-status-mark {
-      color: #FFFFFF;
-      opacity: 0.92;
-    }
+    .ch-checkbox-item.ch-mastered { border-color: rgba(91, 130, 102, 0.55); background-color: var(--accent-olive-light); }
+    .ch-checkbox-item.checked { background-color: var(--accent-sage); border-color: var(--accent-sage); color: #FFFFFF; }
 
-    .freq-slider-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .ch-status-mark {
+      position: absolute; top: 1px; right: 4px; font-size: 9.5px;
+      font-weight: 800; line-height: 1; pointer-events: none;
     }
-    .freq-slider {
-      flex: 1;
-      accent-color: var(--accent-sage);
-      height: 6px;
-      cursor: pointer;
-    }
+    .ch-status-mark.mark-mastered { color: var(--accent-olive); }
+    .ch-status-mark.mark-seen { color: var(--accent-terracotta); }
+    .ch-checkbox-item.checked .ch-status-mark { color: #FFFFFF; opacity: 0.92; }
+
+    .freq-slider-row { display: flex; align-items: center; gap: 10px; }
+    .freq-slider { flex: 1; accent-color: var(--accent-sage); height: 6px; cursor: pointer; }
     .freq-number-input {
-      width: 68px;
-      padding: 4px 6px;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--ink-main);
-      background: var(--bg-parchment);
+      width: 68px; padding: 4px 6px; border: 1px solid var(--border-strong); border-radius: 7px;
+      font-family: inherit; font-size: 13px; font-weight: 700; text-align: center;
+      color: var(--ink-main); background: var(--bg-parchment);
     }
     .filter-footer {
-      padding: 10px 14px;
-      background: var(--bg-bar);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 10px 14px; background: var(--bg-bar);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .filter-match-count {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-main);
-    }
+    .filter-match-count { font-size: 12px; font-weight: 700; color: var(--ink-main); }
 
     main {
-      flex: 1;
-      min-height: 0;
-      max-width: 1080px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 8px 10px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
+      flex: 1; min-height: 0; max-width: 1080px; width: 100%; margin: 0 auto;
+      padding: 8px 10px 10px 10px; display: flex; flex-direction: column; position: relative;
     }
 
     .state-screen {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-      padding: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 12px; padding: 20px; background: var(--bg-card);
+      border: 1px solid var(--border-soft); border-radius: 16px;
     }
 
-    .line-stage {
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      height: 100%;
-      position: relative;
-    }
-
-    .line-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 5;
-    }
-
+    .line-stage { flex: 1; min-height: 0; width: 100%; height: 100%; position: relative; }
+    .line-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
     .columns-wrap {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(34px, 11vw, 150px);
-      position: relative;
-      z-index: 10;
+      width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(34px, 11vw, 150px); position: relative; z-index: 10;
     }
+    .col-stack { height: 100%; min-height: 0; display: grid; grid-template-rows: repeat(8, 1fr); gap: clamp(5px, 1vh, 10px); }
 
-    .col-stack {
-      height: 100%;
-      min-height: 0;
-      display: grid;
-      grid-template-rows: repeat(8, 1fr);
-      gap: clamp(5px, 1vh, 10px);
-    }
-
-    .overview-stage {
-      display: none;
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      height: 100%;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .overview-stage { display: none; flex: 1; min-height: 0; width: 100%; height: 100%; flex-direction: column; gap: 6px; }
     .overview-stage.active { display: flex; }
-
-    .overview-grid {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(10, 1fr);
-      gap: 5px 8px;
-    }
-
+    .overview-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(10, 1fr); gap: 5px 8px; }
     @media (min-width: 768px) {
-      .overview-grid {
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: repeat(5, 1fr);
-        gap: 8px 10px;
-      }
+      .overview-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(5, 1fr); gap: 8px 10px; }
     }
 
     .overview-item {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 3px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      min-height: 0;
-      overflow: hidden;
-      position: relative;
+      background-color: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 3px 8px; display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; min-height: 0; overflow: hidden; position: relative;
     }
-    .overview-item.high-risk {
-      border-left: 4px solid var(--accent-terracotta);
-    }
-    .overview-item.mastered-item {
-      border-left: 4px solid var(--accent-olive);
-    }
-
-    .overview-he-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      flex-shrink: 0;
-      min-width: 0;
-    }
-    .overview-he-top {
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
-    }
-
-    .overview-he {
-      font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif;
-      direction: rtl;
-      font-size: clamp(18px, 3.2vh, 25px);
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .overview-tr {
-      font-size: clamp(10px, 1.6vh, 12px);
-      font-style: italic;
-      color: var(--ink-muted);
-    }
-    .overview-tr.hidden { display: none; }
-
-    .overview-freq {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--accent-sage);
-      line-height: 1.1;
-    }
-    .overview-freq.hidden { display: none; }
-
-    .overview-zh-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .overview-zh {
-      font-size: clamp(11px, 1.75vh, 13.5px);
-      font-weight: 600;
-      text-align: right;
-      line-height: 1.25;
-      white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    .overview-alt {
-      font-size: 10px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .overview-nav {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding-top: 2px;
-    }
+    .overview-item.high-risk { border-left: 4px solid var(--accent-terracotta); }
+    .overview-item.mastered-item { border-left: 4px solid var(--accent-olive); }
+    .overview-he-box { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; flex-shrink: 0; min-width: 0; }
+    .overview-he-top { display: flex; align-items: baseline; gap: 5px; }
+    .overview-he { font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif; direction: rtl; font-size: clamp(18px, 3.2vh, 25px); font-weight: 700; line-height: 1; }
+    .overview-tr { font-size: clamp(10px, 1.6vh, 12px); font-style: italic; color: var(--ink-muted); }
+    .overview-freq { font-size: 10px; font-weight: 600; color: var(--accent-sage); line-height: 1.1; }
+    .overview-zh-box { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; overflow: hidden; }
+    .overview-zh { font-size: clamp(11px, 1.75vh, 13.5px); font-weight: 600; text-align: right; line-height: 1.25; white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
+    .overview-alt { font-size: 10px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .overview-nav { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 2px; }
 
     .word-card {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      min-width: 0;
-      background-color: var(--bg-card);
-      border: 2px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 4px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-      touch-action: manipulation;
-      overflow: hidden;
-      position: relative;
-      white-space: normal;
+      width: 100%; height: 100%; min-height: 0; min-width: 0;
+      background-color: var(--bg-card); border: 2px solid var(--border-soft); border-radius: 12px;
+      padding: 3px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; box-shadow: var(--shadow-sm); touch-action: manipulation;
+      overflow: hidden; position: relative; white-space: normal;
     }
-
+    @media (min-width: 480px) { .word-card { padding: 4px 10px; } }
     .word-card:active:not(.matched) { transform: scale(0.97); }
-
-    .word-card.selected {
-      background-color: var(--accent-gold-light);
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 0 2px rgba(182, 143, 84, 0.25);
-    }
-
-    .word-card.matched {
-      background-color: var(--accent-sage-light);
-      border-color: var(--accent-sage);
-      color: var(--accent-sage);
-      opacity: 0.85;
-      cursor: default;
-      box-shadow: none;
-    }
-
-    .word-card.mismatch {
-      background-color: var(--accent-terracotta-light);
-      border-color: var(--accent-terracotta);
-      animation: shakeCard 0.34s ease-in-out;
-    }
+    .word-card.selected { background-color: var(--accent-gold-light); border-color: var(--accent-gold); box-shadow: 0 0 0 2px rgba(182, 143, 84, 0.25); }
+    .word-card.matched { background-color: var(--accent-sage-light); border-color: var(--accent-sage); color: var(--accent-sage); opacity: 0.85; cursor: default; box-shadow: none; }
+    .word-card.mismatch { background-color: var(--accent-terracotta-light); border-color: var(--accent-terracotta); animation: shakeCard 0.34s ease-in-out; }
 
     .stem-badge {
-      position: absolute;
-      top: 3px;
-      left: 6px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-soft);
-      border-radius: 4px;
-      padding: 0 4px;
-      line-height: 1.35;
-      pointer-events: none;
+      position: absolute; top: 3px; left: 6px; font-size: 9.5px; font-weight: 700;
+      color: var(--ink-muted); background: var(--bg-parchment); border: 1px solid var(--border-soft);
+      border-radius: 4px; padding: 0 4px; line-height: 1.35; pointer-events: none;
     }
-    .stem-badge.stem-derived {
-      color: var(--accent-gold);
-      background: var(--accent-gold-light);
-      border-color: rgba(182, 143, 84, 0.4);
-    }
+    .stem-badge.stem-derived { color: var(--accent-gold); background: var(--accent-gold-light); border-color: rgba(182, 143, 84, 0.4); }
 
     .freq-badge {
-      position: absolute;
-      top: 3px;
-      right: 6px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--accent-sage);
-      background: var(--accent-sage-light);
-      border-radius: 4px;
-      padding: 0 4px;
-      line-height: 1.35;
-      pointer-events: none;
-    }
-    .freq-badge.hidden {
-      display: none;
+      position: absolute; top: 3px; right: 6px; font-size: 9.5px; font-weight: 700;
+      color: var(--accent-sage); background: var(--accent-sage-light);
+      border-radius: 4px; padding: 0 4px; line-height: 1.35; pointer-events: none;
     }
 
     @keyframes shakeCard {
@@ -633,309 +267,88 @@
 
     .hebrew-text {
       font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", "Noto Serif Hebrew", serif;
-      direction: rtl;
-      unicode-bidi: isolate;
-      font-size: clamp(20px, 3.6vh, 32px);
-      line-height: 1.15;
-      font-weight: 700;
-      color: var(--ink-main);
-      pointer-events: none;
+      direction: rtl; unicode-bidi: isolate; font-size: clamp(20px, 3.6vh, 32px);
+      line-height: 1.15; font-weight: 700; color: var(--ink-main); pointer-events: none;
     }
-
     .word-card.matched .hebrew-text { color: var(--accent-sage); }
 
-    .translit-text {
-      font-size: clamp(10px, 1.55vh, 12.5px);
-      font-style: italic;
-      line-height: 1.1;
-      color: var(--ink-muted);
-      margin-top: 1px;
-      pointer-events: none;
-    }
-    .translit-text.hidden { display: none; }
+    .translit-text { font-size: clamp(10px, 1.55vh, 12.5px); font-style: italic; line-height: 1.1; color: var(--ink-muted); margin-top: 1px; pointer-events: none; }
 
     .zh-text {
-      font-size: clamp(11.5px, 1.85vh, 15px);
-      font-weight: 600;
-      line-height: 1.28;
-      color: var(--ink-main);
-      pointer-events: none;
-      width: 100%;
-      max-width: 100%;
-      white-space: normal;
-      word-break: break-word;
+      font-size: clamp(11.5px, 1.85vh, 15px); font-weight: 600; line-height: 1.28;
+      color: var(--ink-main); pointer-events: none; width: 100%; max-width: 100%;
+      white-space: normal; word-break: break-word;
     }
-    .zh-text.zh-long {
-      font-size: clamp(10.5px, 1.65vh, 13.5px);
-      line-height: 1.22;
-    }
-    .zh-text.zh-xlong {
-      font-size: clamp(10px, 1.48vh, 12px);
-      line-height: 1.18;
-    }
-
-    .zh-chunk {
-      display: inline-block;
-      max-width: 100%;
-      white-space: normal;
-      word-break: break-word;
-    }
-
-    .alt-hint {
-      font-size: clamp(9px, 1.3vh, 11px);
-      color: var(--ink-muted);
-      margin-top: 1px;
-      pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 95%;
-    }
-
+    .zh-text.zh-long { font-size: clamp(10.5px, 1.65vh, 13.5px); line-height: 1.22; }
+    .zh-text.zh-xlong { font-size: clamp(9.5px, 1.45vh, 12px); line-height: 1.16; }
+    .zh-text.zh-xxlong { font-size: clamp(9px, 1.3vh, 11.2px); line-height: 1.12; }
+    .zh-chunk { display: inline-block; max-width: 100%; white-space: normal; word-break: break-word; }
+    .alt-hint { font-size: clamp(9px, 1.3vh, 11px); color: var(--ink-muted); margin-top: 1px; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 95%; }
     .word-card.matched .zh-text { color: var(--accent-sage); }
 
     .toast-float {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: var(--accent-gold-light);
-      border: 1px solid var(--accent-gold);
-      color: var(--ink-main);
-      border-radius: 10px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(58, 50, 48, 0.12);
-      z-index: 80;
-      display: none;
-      white-space: nowrap;
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background-color: var(--accent-gold-light); border: 1px solid var(--accent-gold);
+      color: var(--ink-main); border-radius: 10px; padding: 6px 14px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(58, 50, 48, 0.12); z-index: 80; display: none; white-space: nowrap;
     }
     .toast-float.show { display: block; }
 
     .complete-banner {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 560px;
-      background-color: #FFFFFF;
-      border: 2px solid var(--accent-sage);
-      border-radius: 16px;
-      padding: 12px 16px;
-      box-shadow: 0 10px 28px rgba(58, 50, 48, 0.22);
-      z-index: 50;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 560px; background-color: #FFFFFF;
+      border: 2px solid var(--accent-sage); border-radius: 16px; padding: 12px 16px;
+      box-shadow: 0 10px 28px rgba(58, 50, 48, 0.22); z-index: 50;
+      display: none; flex-direction: column; gap: 8px;
     }
-    .complete-banner.pass-complete {
-      border-color: var(--accent-gold);
-      background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
-    }
-    .complete-banner.show {
-      display: flex;
-      animation: popUp 0.24s ease-out;
-    }
-
+    .complete-banner.pass-complete { border-color: var(--accent-gold); background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%); }
+    .complete-banner.show { display: flex; animation: popUp 0.24s ease-out; }
     @keyframes popUp {
       from { opacity: 0; transform: translate(-50%, 14px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
 
-    .complete-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .complete-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent-sage);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .complete-banner.pass-complete .complete-title {
-      color: var(--accent-gold);
-    }
-
-    .complete-stats {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
+    .complete-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .complete-title { font-size: 15px; font-weight: 700; color: var(--accent-sage); display: flex; align-items: center; gap: 6px; }
+    .complete-banner.pass-complete .complete-title { color: var(--accent-gold); }
+    .complete-stats { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
 
     .complete-perfect-row {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--accent-olive-light);
-      color: var(--accent-olive);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
+      display: none; align-items: center; gap: 6px; background-color: var(--accent-olive-light);
+      color: var(--accent-olive); border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700;
     }
     .complete-perfect-row.show { display: flex; }
 
     .complete-wrong-row {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-      background-color: var(--accent-terracotta-light);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11px;
-      max-height: 92px;
-      overflow-y: auto;
+      display: none; flex-wrap: wrap; align-items: center; gap: 4px;
+      background-color: var(--accent-terracotta-light); border-radius: 8px;
+      padding: 6px 8px; font-size: 11px; max-height: 92px; overflow-y: auto;
     }
     .complete-wrong-row.show { display: flex; }
+    .wrong-pill { background: #FFFFFF; border: 1px solid rgba(185, 122, 114, 0.4); border-radius: 6px; padding: 1px 6px; display: inline-flex; align-items: center; gap: 4px; }
+    .wrong-pill-he { font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif; direction: rtl; font-size: 15px; font-weight: 700; }
 
-    .wrong-pill {
-      background: #FFFFFF;
-      border: 1px solid rgba(185, 122, 114, 0.4);
-      border-radius: 6px;
-      padding: 1px 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .wrong-pill-he {
-      font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif;
-      direction: rtl;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .complete-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .complete-actions button {
-      flex: 1;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(58, 50, 48, 0.45);
-      z-index: 70;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.show { display: flex; }
-
-    .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 85dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 14px 36px rgba(58, 50, 48, 0.25);
-    }
-
-    .modal-header {
-      background: var(--bg-bar);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .modal-header h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .modal-body {
-      padding: 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 13px;
-    }
+    .complete-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .complete-actions button { flex: 1; padding: 8px 12px; font-size: 13px; font-weight: 700; }
 
     .risk-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 220px;
-      overflow-y: auto;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 8px;
-      background: var(--bg-parchment);
+      display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto;
+      border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; background: var(--bg-parchment);
     }
+    .risk-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); padding: 5px 8px; border-radius: 7px; font-size: 12px; gap: 8px; }
+    .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .risk-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card);
-      padding: 5px 8px;
-      border-radius: 7px;
-      font-size: 12px;
-      gap: 8px;
-    }
-
-    .backup-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .fb-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .fb-field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-main);
-    }
+    .fb-field { display: flex; flex-direction: column; gap: 5px; }
+    .fb-field label { font-size: 12px; font-weight: 700; color: var(--ink-main); }
     .fb-input, .fb-select, .fb-textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--ink-main);
-      background-color: var(--bg-parchment);
-      outline: none;
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px;
+      font-family: inherit; font-size: 13px; color: var(--ink-main); background-color: var(--bg-parchment); outline: none;
     }
-    .fb-input:focus, .fb-select:focus, .fb-textarea:focus {
-      border-color: var(--accent-sage);
-      background-color: #FFFFFF;
-    }
-    .fb-textarea {
-      min-height: 84px;
-      resize: vertical;
-      line-height: 1.45;
-    }
+    .fb-input:focus, .fb-select:focus, .fb-textarea:focus { border-color: var(--accent-sage); background-color: #FFFFFF; }
+    .fb-textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
   </style>
 </head>
-<body>
+<body data-translit="1" data-freq="1">
   <header>
     <div class="bar-row">
       <div class="title-group">
@@ -978,17 +391,17 @@
   </header>
 
   <!-- 下拉式複選章節與詞頻篩選面板 -->
-  <div id="filter-popover" class="filter-popover-backdrop">
-    <div class="filter-popover-card">
+  <div id="filter-popover" class="modal-backdrop popover-top">
+    <div class="modal-card">
       <div class="modal-header">
         <h2>選擇測驗章節與出現次數篩選</h2>
-        <button id="btn-close-filter" type="button" class="btn-ghost">關閉 ✕</button>
+        <button type="button" class="btn-ghost" data-close-modal="filter-popover">關閉 ✕</button>
       </div>
 
       <div class="filter-section">
         <div class="filter-section-title">
           <span>快捷範圍</span>
-          <span style="font-size:11px;font-weight:500;color:var(--ink-muted);">設定會自動記憶於本機</span>
+          <span style="font-size:11px;font-weight:500;color:var(--ink-muted);">設定與進度自動記憶於本機</span>
         </div>
         <div class="quick-presets">
           <button type="button" class="preset-chip" data-preset="all">全部</button>
@@ -1030,12 +443,8 @@
       <div class="filter-footer">
         <span id="filter-preview-count" class="filter-match-count">符合條件：0 詞</span>
         <div style="display:flex;gap:6px;align-items:center;">
-          <button id="btn-reset-pass" type="button" class="btn-ghost" title="將目前範圍重新洗牌，從 0 開始新的一輪">
-            ↺ 重洗本輪
-          </button>
-          <button id="btn-apply-filter" type="button" class="btn-next" style="padding:7px 14px;font-size:13px;">
-            套用範圍 →
-          </button>
+          <button id="btn-reset-pass" type="button" class="btn-ghost" title="將目前範圍重新洗牌，從 0 開始新的一輪">↺ 重洗本輪</button>
+          <button id="btn-apply-filter" type="button" class="btn-next" style="padding:7px 14px;font-size:13px;">套用範圍 →</button>
         </div>
       </div>
     </div>
@@ -1050,7 +459,17 @@
     </div>
 
     <div id="line-stage" class="line-stage" style="display:none;">
-      <svg id="line-svg" class="line-svg"></svg>
+      <svg id="line-svg" class="line-svg">
+        <defs>
+          <marker id="dot-ok" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="2.8" markerHeight="2.8">
+            <circle cx="4" cy="4" r="4" fill="#5E7D91" />
+          </marker>
+          <marker id="dot-err" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="2.8" markerHeight="2.8">
+            <circle cx="4" cy="4" r="4" fill="#B97A72" />
+          </marker>
+        </defs>
+        <g id="line-paths"></g>
+      </svg>
       <div class="columns-wrap">
         <div id="col-hebrew" class="col-stack"></div>
         <div id="col-chinese" class="col-stack"></div>
@@ -1072,42 +491,33 @@
       <div class="complete-title" id="complete-title-text">✓ 本組全數完成！</div>
       <div class="complete-stats" id="complete-stats-text">耗時 00:00｜失誤 0 次</div>
     </div>
-    <div id="complete-perfect-row" class="complete-perfect-row">
-      ✨ 零失誤完美通關！本輪所有單詞皆一次連對！
-    </div>
+    <div id="complete-perfect-row" class="complete-perfect-row">✨ 零失誤完美通關！本輪所有單詞皆一次連對！</div>
     <div id="complete-wrong-row" class="complete-wrong-row">
       <span id="complete-wrong-label" style="color:var(--accent-terracotta);font-weight:700;">本組錯題：</span>
       <div id="complete-wrong-chips" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
     </div>
     <div class="complete-actions">
-      <button id="btn-banner-wrong" type="button" class="btn-ghost" style="display:none;justify-content:center;border-color:var(--accent-terracotta);color:var(--accent-terracotta);">
-        🎯 只重練本輪錯題
-      </button>
-      <button id="btn-banner-scope" type="button" class="btn-ghost" style="display:none;justify-content:center;">
-        📚 更換範圍
-      </button>
-      <button id="btn-banner-next" type="button" class="btn-next">
-        繼續下一組 →
-      </button>
+      <button id="btn-banner-wrong" type="button" class="btn-ghost" style="display:none;justify-content:center;border-color:var(--accent-terracotta);color:var(--accent-terracotta);">🎯 只重練本輪錯題</button>
+      <button id="btn-banner-scope" type="button" class="btn-ghost" style="display:none;justify-content:center;">📚 更換範圍</button>
+      <button id="btn-banner-next" type="button" class="btn-next">繼續下一組 →</button>
     </div>
   </div>
 
+  <!-- 個人學習紀錄與備份彈窗 -->
   <div id="data-modal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
         <h2>個人學習紀錄與備份</h2>
-        <button id="btn-close-modal" type="button" class="btn-ghost">關閉 ✕</button>
+        <button type="button" class="btn-ghost" data-close-modal="data-modal">關閉 ✕</button>
       </div>
       <div class="modal-body">
-        <div id="modal-stat-summary" style="background:var(--bg-parchment);border:1px solid var(--border-soft);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="background:var(--bg-parchment);border:1px solid var(--border-soft);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
           <span>全書已熟練：<strong id="stat-mastered" class="text-olive">0</strong> / <span id="stat-total">0</span> 詞</span>
           <span>待加強錯題：<strong id="modal-stat-wrong" class="text-terracotta">0</strong> 詞</span>
         </div>
-
         <div style="font-size:12px;color:var(--ink-muted);line-height:1.5;">
           作答紀錄、上次選擇的章節範圍與刷題進度均自動儲存在您的瀏覽器本機（<code>localStorage</code>）。更換裝置或清除快取前，建議匯出 JSON 備份。
         </div>
-
         <div>
           <div style="font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;">
             <span>待加強錯題排行</span>
@@ -1115,22 +525,14 @@
           </div>
           <div id="risk-list" class="risk-list"></div>
         </div>
-
         <div class="backup-actions">
-          <button id="btn-export-json" type="button" class="btn-next" style="justify-content:center;padding:8px;">
-            ⬇ 匯出紀錄 (.json)
-          </button>
-          <button id="btn-import-trigger" type="button" class="btn-ghost" style="justify-content:center;padding:8px;">
-            ⬆ 匯入備份 (.json)
-          </button>
+          <button id="btn-export-json" type="button" class="btn-next" style="justify-content:center;padding:8px;">⬇ 匯出紀錄 (.json)</button>
+          <button id="btn-import-trigger" type="button" class="btn-ghost" style="justify-content:center;padding:8px;">⬆ 匯入備份 (.json)</button>
           <input type="file" id="input-import-file" accept=".json,application/json" style="display:none;" />
         </div>
-
         <div style="border-top:1px solid var(--border-soft);padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:12px;color:var(--ink-muted);">清除本機所有作答統計：</span>
-          <button id="btn-reset-all" type="button" class="btn-ghost" style="color:var(--accent-terracotta);border-color:var(--accent-terracotta);">
-            重設全部紀錄
-          </button>
+          <button id="btn-reset-all" type="button" class="btn-ghost" style="color:var(--accent-terracotta);border-color:var(--accent-terracotta);">重設全部紀錄</button>
         </div>
       </div>
     </div>
@@ -1141,13 +543,12 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2>💬 意見反饋與單字勘誤</h2>
-        <button id="btn-close-feedback" type="button" class="btn-ghost">關閉 ✕</button>
+        <button type="button" class="btn-ghost" data-close-modal="feedback-modal">關閉 ✕</button>
       </div>
       <div class="modal-body">
         <div style="font-size:12px;color:var(--ink-muted);line-height:1.5;">
           發現母音、音譯、中文釋義或詞頻有誤，或有想要的新功能嗎？歡迎填寫下方欄位送出至雲端試算表，或一鍵複製文字在 <strong>LINE</strong> 傳給 <strong>Mirriam Fu</strong>！
         </div>
-
         <div class="fb-field">
           <label for="fb-type">回饋類型</label>
           <select id="fb-type" class="fb-select">
@@ -1157,31 +558,23 @@
             <option value="其他回饋">💬 其他回饋</option>
           </select>
         </div>
-
         <div class="fb-field">
           <label for="fb-word">相關單詞（可從目前題目選擇，或於下方說明）</label>
           <select id="fb-word" class="fb-select">
             <option value="一般建議（非特定單詞）">一般建議（非特定單詞）</option>
           </select>
         </div>
-
         <div class="fb-field">
           <label for="fb-message">回饋與勘誤內容 <span class="text-terracotta">*</span></label>
           <textarea id="fb-message" class="fb-textarea" placeholder="例如：第 21 章 זָבַח 的釋義建議加上…… 或希望新增某項功能"></textarea>
         </div>
-
         <div class="fb-field">
           <label for="fb-author">您的稱呼 / 聯絡方式（選填，方便回覆您）</label>
           <input type="text" id="fb-author" class="fb-input" placeholder="姓名或暱稱" />
         </div>
-
         <div class="backup-actions" style="margin-top:2px;">
-          <button id="btn-fb-submit-sheet" type="button" class="btn-next" style="justify-content:center;padding:9px 10px;">
-            🚀 送出至雲端回饋表
-          </button>
-          <button id="btn-fb-copy-line" type="button" class="btn-ghost" style="justify-content:center;padding:9px 10px;">
-            📋 複製文字傳 LINE
-          </button>
+          <button id="btn-fb-submit-sheet" type="button" class="btn-next" style="justify-content:center;padding:9px 10px;">🚀 送出至雲端回饋表</button>
+          <button id="btn-fb-copy-line" type="button" class="btn-ghost" style="justify-content:center;padding:9px 10px;">📋 複製文字傳 LINE</button>
         </div>
       </div>
     </div>
@@ -1190,12 +583,24 @@
   <script>
     (function () {
       const STORAGE_KEY = "bh_vocab_progress_v1";
+      const VOCAB_CACHE_KEY = "bh_vocab_cache_v1";
+      const FEEDBACK_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbynNhYqNYkAYO8ASjS54ENf4uljpCXKEiJ-88D2Ddn42CtY4sLxR0hWx-VFW2y3dQGr7w/exec";
       const PAIRS_PER_ROUND = 8;
+      const MIN_ROUND_SIZE = 4;
       const OVERVIEW_PAGE_SIZE = 20;
+
+      const PRESETS = {
+        ch03_12: ["3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+        ch13_18: ["13", "14", "15", "16", "17", "18"],
+        ch19_25: ["19", "20", "21", "22", "23", "24", "25"],
+        ch26_35: ["26", "27", "28", "29", "30", "31", "32", "33", "34", "35"]
+      };
 
       const state = {
         vocabulary: [],
         vocabMap: new Map(),
+        wordsByCh: new Map(),
+        senseMap: new Map(),
         allChapters: [],
         selectedChapters: new Set(),
         savedChapters: null,
@@ -1215,6 +620,9 @@
           passSeconds: 0
         },
         currentWords: [],
+        distractorIds: new Set(),
+        heCardEls: new Map(),
+        zhCardEls: new Map(),
         matchedIds: new Set(),
         roundWrongIds: new Set(),
         roundMistakes: 0,
@@ -1222,8 +630,10 @@
         connections: [],
         seconds: 0,
         timerId: null,
+        mismatchTimerId: null,
         locked: false,
-        ovPage: 0
+        ovPage: 0,
+        fbOptionsBuiltHash: ""
       };
 
       const elLoading = document.getElementById("loading-screen");
@@ -1236,13 +646,72 @@
       const elPassProgress = document.getElementById("pass-progress");
       const elScopeSummary = document.getElementById("scope-summary-label");
       const elScopeTrigger = document.getElementById("btn-scope-trigger");
-
       const elLineStage = document.getElementById("line-stage");
-      const elLineSvg = document.getElementById("line-svg");
+      const elLinePaths = document.getElementById("line-paths");
       const elColHebrew = document.getElementById("col-hebrew");
       const elColChinese = document.getElementById("col-chinese");
       const elOvStage = document.getElementById("overview-stage");
       const elOvGrid = document.getElementById("overview-grid");
+
+      // --- Pure Helpers (Testable via window.__BH_CORE__) ---
+      function hashText(str) {
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return str.length + "_" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+      }
+
+      // 尾局均分：避免出現 17 詞拆成 8+8+1 的「1對1送分殘局」（例如 17 -> 8+5+4、18 -> 8+5+5、19 -> 8+6+5）
+      function computeNextBatchSize(remaining) {
+        if (remaining <= 0) return 0;
+        if (remaining <= PAIRS_PER_ROUND) return remaining;
+        if (remaining < PAIRS_PER_ROUND + MIN_ROUND_SIZE) return Math.ceil(remaining / 2);
+        return PAIRS_PER_ROUND;
+      }
+
+      function splitZhChunks(zhStr) {
+        if (!zhStr) return [];
+        return String(zhStr).match(/^[、，；;]+|[^、，；;]+[、，；;]*/g) || [String(zhStr)];
+      }
+
+      function formatZhByCommaBoundary(zhStr) {
+        return splitZhChunks(zhStr).map(p => '<span class="zh-chunk">' + p + '</span>').join("");
+      }
+
+      function formatHeAltDisplay(heAltArr) {
+        if (!Array.isArray(heAltArr) || heAltArr.length === 0) return "";
+        const joined = heAltArr.join(" / ");
+        const hasChinesePrefix = /[\u4e00-\u9fff]/.test(joined);
+        return (hasChinesePrefix ? "" : "亦作 ") +
+          '<span style="font-family:\'SBL Hebrew\',\'Ezra SIL\',serif;font-size:1.15em;font-weight:700;">' + joined + '</span>';
+      }
+
+      function extractSenseSet(word) {
+        const cleanedZh = String(word.zh || "").replace(/（[^）]*）/g, "");
+        const parts = cleanedZh.split(/[、，；;]/).map(s => s.trim()).filter(Boolean);
+        if (parts.length === 0 && word.zh) parts.push(word.zh.trim());
+        return new Set(parts);
+      }
+
+      function isSemanticMatch(wordA, wordB) {
+        if (!wordA || !wordB) return false;
+        if (wordA.id === wordB.id) return true;
+        if (String(wordA.zh).trim() === String(wordB.zh).trim()) return true;
+        const setA = state.senseMap.get(wordA.id) || extractSenseSet(wordA);
+        const setB = state.senseMap.get(wordB.id) || extractSenseSet(wordB);
+        if (setA.size === 0 || setB.size === 0) return false;
+        let overlap = 0;
+        setA.forEach(s => { if (setB.has(s)) overlap += 1; });
+        if (overlap === 0) return false;
+        const minSize = Math.min(setA.size, setB.size);
+        const maxSize = Math.max(setA.size, setB.size);
+        return (overlap / minSize) >= 0.5 && (overlap / maxSize) >= 0.34;
+      }
 
       function getRiskScore(wordId) {
         const rec = state.statsMap[wordId];
@@ -1257,13 +726,7 @@
 
       function ensureStatRecord(wordId) {
         if (!state.statsMap[wordId]) {
-          state.statsMap[wordId] = {
-            wrong_count: 0,
-            right_count: 0,
-            risk_points: 0,
-            last_wrong_at: null,
-            confused_with: []
-          };
+          state.statsMap[wordId] = { wrong_count: 0, right_count: 0, risk_points: 0, last_wrong_at: null, confused_with: [] };
         } else if (typeof state.statsMap[wordId].risk_points !== "number") {
           state.statsMap[wordId].risk_points = getRiskScore(wordId);
         }
@@ -1275,12 +738,48 @@
         Object.keys(rawStats).forEach(id => {
           const r = rawStats[id];
           if (r && typeof r === "object" && typeof r.risk_points !== "number") {
-            const w = r.wrong_count || 0;
-            const c = r.right_count || 0;
-            r.risk_points = Math.min(3, Math.max(0, Number((w * 1 - c * 0.5).toFixed(2))));
+            r.risk_points = Math.min(3, Math.max(0, Number(((r.wrong_count || 0) * 1 - (r.right_count || 0) * 0.5).toFixed(2))));
           }
         });
         return rawStats;
+      }
+
+      // --- Non-blocking Coalesced Storage Persistence ---
+      let saveScheduled = false;
+      function buildStoragePayload() {
+        return {
+          schema_version: 2,
+          updated_at: new Date().toISOString(),
+          stats: state.statsMap,
+          prefs: {
+            selectedChapters: Array.from(state.selectedChapters),
+            wrongPriorityOnly: state.wrongPriorityOnly,
+            minFreq: state.minFreq,
+            showTranslit: state.showTranslit,
+            showFreq: state.showFreq,
+            mode: state.mode
+          },
+          deck: state.deck
+        };
+      }
+
+      function flushStorageSync() {
+        saveScheduled = false;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStoragePayload()));
+        } catch (e) {}
+      }
+
+      function saveStorage(immediate) {
+        updateHeaderStats();
+        if (immediate) {
+          flushStorageSync();
+          return;
+        }
+        if (saveScheduled) return;
+        saveScheduled = true;
+        const defer = window.requestIdleCallback || (fn => setTimeout(fn, 80));
+        defer(flushStorageSync);
       }
 
       function loadStorage() {
@@ -1293,29 +792,17 @@
           if (parsed.stats && typeof parsed.stats === "object") {
             state.statsMap = migrateStatsMap(parsed.stats);
           }
-
           if (parsed.prefs && typeof parsed.prefs === "object") {
             const p = parsed.prefs;
             if (Array.isArray(p.selectedChapters) && p.selectedChapters.length > 0) {
               state.savedChapters = p.selectedChapters.map(String);
             }
-            if (typeof p.wrongPriorityOnly === "boolean") {
-              state.wrongPriorityOnly = p.wrongPriorityOnly;
-            }
-            if (typeof p.minFreq === "number" && p.minFreq >= 0) {
-              state.minFreq = p.minFreq;
-            }
-            if (typeof p.showTranslit === "boolean") {
-              state.showTranslit = p.showTranslit;
-            }
-            if (typeof p.showFreq === "boolean") {
-              state.showFreq = p.showFreq;
-            }
-            if (p.mode === "line" || p.mode === "overview") {
-              state.mode = p.mode;
-            }
+            if (typeof p.wrongPriorityOnly === "boolean") state.wrongPriorityOnly = p.wrongPriorityOnly;
+            if (typeof p.minFreq === "number" && p.minFreq >= 0) state.minFreq = p.minFreq;
+            if (typeof p.showTranslit === "boolean") state.showTranslit = p.showTranslit;
+            if (typeof p.showFreq === "boolean") state.showFreq = p.showFreq;
+            if (p.mode === "line" || p.mode === "overview") state.mode = p.mode;
           }
-
           if (parsed.deck && typeof parsed.deck === "object" && Array.isArray(parsed.deck.totalWordIds)) {
             state.deck = {
               scopeKey: String(parsed.deck.scopeKey || ""),
@@ -1330,24 +817,21 @@
         } catch (e) {}
       }
 
-      function saveStorage() {
-        updateHeaderStats();
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            schema_version: 2,
-            updated_at: new Date().toISOString(),
-            stats: state.statsMap,
-            prefs: {
-              selectedChapters: Array.from(state.selectedChapters),
-              wrongPriorityOnly: state.wrongPriorityOnly,
-              minFreq: state.minFreq,
-              showTranslit: state.showTranslit,
-              showFreq: state.showFreq,
-              mode: state.mode
-            },
-            deck: state.deck
-          }));
-        } catch (e) {}
+      function applyVocabData(data) {
+        const rawList = Array.isArray(data) ? data : (data && data.words ? data.words : []);
+        state.vocabulary = rawList.filter(item => item && item.he && item.he.trim() && item.zh && item.zh.trim());
+        state.vocabMap.clear();
+        state.wordsByCh.clear();
+        state.senseMap.clear();
+
+        state.vocabulary.forEach(w => {
+          state.vocabMap.set(w.id, w);
+          state.senseMap.set(w.id, extractSenseSet(w));
+          const chKey = String(w.ch);
+          if (!state.wordsByCh.has(chKey)) state.wordsByCh.set(chKey, []);
+          state.wordsByCh.get(chKey).push(w);
+        });
+        state.fbOptionsBuiltHash = "";
       }
 
       function updateHeaderStats() {
@@ -1356,17 +840,13 @@
         state.vocabulary.forEach(w => {
           const rec = state.statsMap[w.id];
           const score = getRiskScore(w.id);
-          if (rec && (rec.right_count || 0) > 0 && score <= 0) {
-            masteredCount += 1;
-          }
-          if (score > 0) {
-            highRiskCount += 1;
-          }
+          if (rec && (rec.right_count || 0) > 0 && score <= 0) masteredCount += 1;
+          if (score > 0) highRiskCount += 1;
         });
-        if (elTotal) elTotal.textContent = state.vocabulary.length;
-        if (elMastered) elMastered.textContent = masteredCount;
-        if (elWrong) elWrong.textContent = highRiskCount;
-        if (elModalWrong) elModalWrong.textContent = highRiskCount;
+        elTotal.textContent = state.vocabulary.length;
+        elMastered.textContent = masteredCount;
+        elWrong.textContent = highRiskCount;
+        elModalWrong.textContent = highRiskCount;
       }
 
       let toastTimer = null;
@@ -1382,26 +862,22 @@
         const copy = arr.slice();
         for (let i = copy.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
         }
         return copy;
       }
 
       function formatDuration(totalSec) {
-        const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
-        const s = String(totalSec % 60).padStart(2, "0");
-        return m + ":" + s;
+        return String(Math.floor(totalSec / 60)).padStart(2, "0") + ":" + String(totalSec % 60).padStart(2, "0");
       }
 
       function startTimer() {
         stopTimer();
         state.seconds = 0;
-        renderTimer();
+        elTimer.textContent = "00:00";
         state.timerId = setInterval(() => {
           state.seconds += 1;
-          renderTimer();
+          elTimer.textContent = formatDuration(state.seconds);
         }, 1000);
       }
 
@@ -1412,77 +888,55 @@
         }
       }
 
-      function renderTimer() {
-        elTimer.textContent = formatDuration(state.seconds);
-      }
-
       function formatChaptersCompact(chSet) {
         if (state.deck.customMode === "deck_mistakes") return "🎯 本輪錯題重練";
         if (state.wrongPriorityOnly) return "🔥 錯題優先";
-        if (chSet.size === 0 || chSet.size === state.allChapters.length) {
-          return "全部章節";
-        }
-        const nums = Array.from(chSet)
-          .filter(k => k !== "glossary")
-          .map(Number)
-          .sort((a, b) => a - b);
-        const hasGlossary = chSet.has("glossary");
-
+        if (chSet.size === 0 || chSet.size === state.allChapters.length) return "全部章節";
+        const nums = Array.from(chSet).filter(k => k !== "glossary").map(Number).sort((a, b) => a - b);
         const ranges = [];
-        let start = null;
-        let prev = null;
+        let start = null, prev = null;
         nums.forEach(n => {
-          if (start === null) {
-            start = n;
-            prev = n;
-          } else if (n === prev + 1) {
-            prev = n;
-          } else {
-            ranges.push(start === prev ? String(start) : (start + "–" + prev));
-            start = n;
-            prev = n;
-          }
+          if (start === null) { start = prev = n; }
+          else if (n === prev + 1) { prev = n; }
+          else { ranges.push(start === prev ? String(start) : (start + "–" + prev)); start = prev = n; }
         });
-        if (start !== null) {
-          ranges.push(start === prev ? String(start) : (start + "–" + prev));
-        }
-        if (hasGlossary) ranges.push("總表");
+        if (start !== null) ranges.push(start === prev ? String(start) : (start + "–" + prev));
+        if (chSet.has("glossary")) ranges.push("總表");
         return "第 " + ranges.join(", ") + " 章";
       }
 
       function getMatchingWords(chSet, wrongOnly, minFreq) {
-        return state.vocabulary.filter(w => {
-          const chKey = String(w.ch);
-          const chOk = chSet.size === 0 ? false : chSet.has(chKey);
-          if (!chOk) return false;
-          const freqVal = typeof w.freq === "number" ? w.freq : 0;
-          if (minFreq > 0 && freqVal < minFreq) return false;
-          if (wrongOnly && getRiskScore(w.id) <= 0) return false;
-          return true;
+        if (chSet.size === 0) return [];
+        const res = [];
+        state.vocabulary.forEach(w => {
+          if (!chSet.has(String(w.ch))) return;
+          if (minFreq > 0 && (typeof w.freq === "number" ? w.freq : 0) < minFreq) return;
+          if (wrongOnly && getRiskScore(w.id) <= 0) return;
+          res.push(w);
         });
+        return res;
       }
 
       function getScopeSignature(poolLength) {
-        const sortedCh = Array.from(state.selectedChapters).sort((a, b) => Number(a) - Number(b)).join(",");
+        const sortedCh = Array.from(state.selectedChapters).sort((a, b) => (Number(a) || 999) - (Number(b) || 999)).join(",");
         return "ch:" + sortedCh + "|freq:" + state.minFreq + "|wrong:" + (state.wrongPriorityOnly ? "1" : "0") + "|n:" + poolLength;
       }
 
+      // O(1) lookup via wordsByCh Map
       function getChapterStatus(chKey) {
-        const words = state.vocabulary.filter(w => String(w.ch) === String(chKey));
-        if (words.length === 0) return "none";
-        let practicedCount = 0;
-        let masteredCount = 0;
-        words.forEach(w => {
-          const rec = state.statsMap[w.id];
+        const words = state.wordsByCh.get(String(chKey));
+        if (!words || words.length === 0) return "none";
+        let practiced = 0, mastered = 0;
+        for (let i = 0; i < words.length; i++) {
+          const id = words[i].id;
+          const rec = state.statsMap[id];
           if (rec && ((rec.right_count || 0) > 0 || (rec.wrong_count || 0) > 0)) {
-            practicedCount += 1;
-            if ((rec.right_count || 0) > 0 && getRiskScore(w.id) <= 0) {
-              masteredCount += 1;
-            }
+            practiced += 1;
+            if ((rec.right_count || 0) > 0 && getRiskScore(id) <= 0) mastered += 1;
           }
-        });
-        if (masteredCount === words.length) return "mastered";
-        if (practicedCount === words.length) return "seen";
+        }
+        if (mastered === words.length) return "mastered";
+        if (practiced === words.length) return "seen";
         return "none";
       }
 
@@ -1490,17 +944,13 @@
         const gridEl = document.getElementById("chapter-checkbox-grid");
         if (!gridEl) return;
         gridEl.querySelectorAll(".ch-checkbox-item").forEach(item => {
-          const ch = item.dataset.ch;
-          const status = getChapterStatus(ch);
+          const status = getChapterStatus(item.dataset.ch);
           item.classList.toggle("ch-mastered", status === "mastered");
           let mark = item.querySelector(".ch-status-mark");
           if (status === "none") {
             if (mark) mark.remove();
           } else {
-            if (!mark) {
-              mark = document.createElement("span");
-              item.appendChild(mark);
-            }
+            if (!mark) { mark = document.createElement("span"); item.appendChild(mark); }
             mark.className = "ch-status-mark " + (status === "mastered" ? "mark-mastered" : "mark-seen");
             mark.textContent = status === "mastered" ? "✓" : "•";
           }
@@ -1517,30 +967,23 @@
         const chText = formatChaptersCompact(state.selectedChapters);
         const freqText = state.minFreq > 0 ? (" · ≥" + state.minFreq + "次") : "";
         elScopeSummary.textContent = chText + freqText + " (" + matched.length + "詞)";
-        const isFiltered = state.wrongPriorityOnly ||
-          state.selectedChapters.size !== state.allChapters.length ||
-          state.minFreq > 0;
+        const isFiltered = state.wrongPriorityOnly || state.selectedChapters.size !== state.allChapters.length || state.minFreq > 0;
         elScopeTrigger.classList.toggle("active-filter", isFiltered);
       }
 
       function buildFilterModalUI() {
-        const chapterCounts = new Map();
-        state.vocabulary.forEach(w => {
-          const key = String(w.ch);
-          chapterCounts.set(key, (chapterCounts.get(key) || 0) + 1);
-        });
+        state.allChapters = Array.from(state.wordsByCh.keys()).sort((a, b) => (Number(a) || 999) - (Number(b) || 999));
 
-        state.allChapters = Array.from(chapterCounts.keys()).sort((a, b) => {
-          if (a === "glossary") return 1;
-          if (b === "glossary") return -1;
-          return Number(a) - Number(b);
-        });
-
-        state.selectedChapters.clear();
-        if (Array.isArray(state.savedChapters) && state.savedChapters.length > 0) {
+        if (state.selectedChapters.size > 0) {
+          Array.from(state.selectedChapters).forEach(k => {
+            if (!state.allChapters.includes(k)) state.selectedChapters.delete(k);
+          });
+        }
+        if (state.selectedChapters.size === 0 && Array.isArray(state.savedChapters) && state.savedChapters.length > 0) {
           state.savedChapters.forEach(k => {
             if (state.allChapters.includes(k)) state.selectedChapters.add(k);
           });
+          state.savedChapters = null;
         }
         if (state.selectedChapters.size === 0) {
           state.allChapters.forEach(k => state.selectedChapters.add(k));
@@ -1548,25 +991,16 @@
 
         const gridEl = document.getElementById("chapter-checkbox-grid");
         gridEl.innerHTML = "";
+        const frag = document.createDocumentFragment();
         state.allChapters.forEach(key => {
           const btn = document.createElement("div");
           btn.className = "ch-checkbox-item" + (state.selectedChapters.has(key) ? " checked" : "");
           btn.dataset.ch = key;
-          const label = key === "glossary" ? "總表" : key;
-          btn.textContent = label;
-          btn.addEventListener("click", function () {
-            state.wrongPriorityOnly = false;
-            if (state.selectedChapters.has(key)) {
-              state.selectedChapters.delete(key);
-            } else {
-              state.selectedChapters.add(key);
-            }
-            syncFilterModalState();
-          });
-          gridEl.appendChild(btn);
+          btn.textContent = key === "glossary" ? "總表" : key;
+          frag.appendChild(btn);
         });
+        gridEl.appendChild(frag);
 
-        updateChapterBadges();
         syncFilterModalState();
         updateScopeSummaryButton();
       }
@@ -1574,27 +1008,17 @@
       function syncFilterModalState() {
         const gridEl = document.getElementById("chapter-checkbox-grid");
         gridEl.querySelectorAll(".ch-checkbox-item").forEach(item => {
-          const ch = item.dataset.ch;
-          item.classList.toggle("checked", state.selectedChapters.has(ch));
+          item.classList.toggle("checked", state.selectedChapters.has(item.dataset.ch));
         });
         updateChapterBadges();
 
         document.getElementById("freq-min-label").textContent = state.minFreq;
-        const slider = document.getElementById("input-freq-slider");
-        const numInput = document.getElementById("input-freq-number");
-        slider.value = String(Math.min(1000, state.minFreq));
-        numInput.value = String(state.minFreq);
+        document.getElementById("input-freq-slider").value = String(Math.min(1000, state.minFreq));
+        document.getElementById("input-freq-number").value = String(state.minFreq);
 
         document.querySelectorAll("#freq-quick-chips .preset-chip").forEach(chip => {
           chip.classList.toggle("active", Number(chip.dataset.freq) === state.minFreq);
         });
-
-        const PRESET_CHAPTERS = {
-          ch03_12: ["3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
-          ch13_18: ["13", "14", "15", "16", "17", "18"],
-          ch19_25: ["19", "20", "21", "22", "23", "24", "25"],
-          ch26_35: ["26", "27", "28", "29", "30", "31", "32", "33", "34", "35"]
-        };
 
         document.querySelectorAll("[data-preset]").forEach(btn => {
           const p = btn.dataset.preset;
@@ -1604,8 +1028,8 @@
           } else if (!state.wrongPriorityOnly) {
             if (p === "all") {
               active = state.selectedChapters.size === state.allChapters.length;
-            } else if (PRESET_CHAPTERS[p]) {
-              const target = PRESET_CHAPTERS[p].filter(k => state.allChapters.includes(k));
+            } else if (PRESETS[p]) {
+              const target = PRESETS[p].filter(k => state.allChapters.includes(k));
               active = target.length > 0 && state.selectedChapters.size === target.length && target.every(k => state.selectedChapters.has(k));
             }
           }
@@ -1620,7 +1044,6 @@
 
       function getFilteredPool() {
         let pool = getMatchingWords(state.selectedChapters, state.wrongPriorityOnly, state.minFreq);
-
         if (pool.length === 0) {
           if (state.wrongPriorityOnly) {
             showToast("目前沒有符合條件的待加強錯題！已切回所選章節全部單詞");
@@ -1637,26 +1060,9 @@
           syncFilterModalState();
           updateScopeSummaryButton();
         }
-
-        if (state.wrongPriorityOnly) {
-          return pool.slice().sort((a, b) => getRiskScore(b.id) - getRiskScore(a.id));
-        }
-        return pool;
-      }
-
-      function buildFreshDeck(pool, sig) {
-        const orderedIds = state.wrongPriorityOnly
-          ? pool.map(w => w.id)
-          : shuffle(pool).map(w => w.id);
-        state.deck = {
-          scopeKey: sig,
-          customMode: null,
-          totalWordIds: orderedIds,
-          completedWordIds: [],
-          passWrongIds: [],
-          passMistakes: 0,
-          passSeconds: 0
-        };
+        return state.wrongPriorityOnly
+          ? pool.slice().sort((a, b) => getRiskScore(b.id) - getRiskScore(a.id))
+          : pool;
       }
 
       function ensureDeckReady(forceReset) {
@@ -1681,18 +1087,53 @@
           }
         }
 
-        buildFreshDeck(pool, sig);
+        const orderedIds = state.wrongPriorityOnly ? pool.map(w => w.id) : shuffle(pool).map(w => w.id);
+        state.deck = {
+          scopeKey: sig,
+          customMode: null,
+          totalWordIds: orderedIds,
+          completedWordIds: [],
+          passWrongIds: [],
+          passMistakes: 0,
+          passSeconds: 0
+        };
       }
 
       function selectWordsForRound(forceResetDeck) {
         ensureDeckReady(Boolean(forceResetDeck));
+        state.distractorIds.clear();
+
         const doneSet = new Set(state.deck.completedWordIds);
         const remainingIds = state.deck.totalWordIds.filter(id => !doneSet.has(id));
-        const chosenIds = remainingIds.slice(0, PAIRS_PER_ROUND);
-        return chosenIds.map(id => state.vocabMap.get(id)).filter(Boolean);
+        const batchSize = computeNextBatchSize(remainingIds.length);
+        const chosenWords = remainingIds.slice(0, batchSize).map(id => state.vocabMap.get(id)).filter(Boolean);
+
+        // 若該輪總目標少於 4 詞（例如錯題重練只有 1–3 詞），自動補入同章節陪考干擾卡湊滿 4 組，防止 1 對 1 送分題
+        if (chosenWords.length > 0 && chosenWords.length < MIN_ROUND_SIZE) {
+          const chosenIdSet = new Set(chosenWords.map(w => w.id));
+          let scopePool = getMatchingWords(state.selectedChapters, false, 0).filter(w => !chosenIdSet.has(w.id));
+          if (scopePool.length < MIN_ROUND_SIZE - chosenWords.length) {
+            scopePool = state.vocabulary.filter(w => !chosenIdSet.has(w.id));
+          }
+          const masteredFirst = shuffle(scopePool.filter(w => getRiskScore(w.id) <= 0))
+            .concat(shuffle(scopePool.filter(w => getRiskScore(w.id) > 0)));
+          const distractors = masteredFirst.slice(0, MIN_ROUND_SIZE - chosenWords.length);
+          distractors.forEach(d => state.distractorIds.add(d.id));
+          return chosenWords.concat(distractors);
+        }
+
+        return chosenWords;
+      }
+
+      function clearMismatchTimer() {
+        if (state.mismatchTimerId) {
+          clearTimeout(state.mismatchTimerId);
+          state.mismatchTimerId = null;
+        }
       }
 
       function startNewRound(forceResetDeck) {
+        clearMismatchTimer();
         document.getElementById("complete-banner").classList.remove("show");
         state.locked = false;
         state.selected = null;
@@ -1704,7 +1145,7 @@
         if (state.mode === "overview") {
           state.ovPage = 0;
           updateScopeSummaryButton();
-          saveStorage();
+          saveStorage(false);
           renderOverviewPage();
           return;
         }
@@ -1712,87 +1153,53 @@
         state.currentWords = selectWordsForRound(forceResetDeck);
         updateScopeSummaryButton();
         updateRoundProgress();
-        saveStorage();
+        saveStorage(false);
         renderBoard();
         startTimer();
       }
 
       function updateRoundProgress() {
         elRoundProgress.textContent = state.matchedIds.size + "/" + state.currentWords.length;
-        if (state.deck.totalWordIds.length > 0) {
-          elPassProgress.textContent = state.deck.completedWordIds.length + "/" + state.deck.totalWordIds.length;
-        } else {
-          elPassProgress.textContent = "0/0";
-        }
+        elPassProgress.textContent = state.deck.totalWordIds.length > 0
+          ? (state.deck.completedWordIds.length + "/" + state.deck.totalWordIds.length)
+          : "0/0";
       }
 
       function syncToggleUI() {
-        document.getElementById("translit-dot").classList.toggle("off", !state.showTranslit);
-        document.getElementById("freq-dot").classList.toggle("off", !state.showFreq);
+        document.body.dataset.translit = state.showTranslit ? "1" : "0";
+        document.body.dataset.freq = state.showFreq ? "1" : "0";
         document.getElementById("btn-mode-line").classList.toggle("active", state.mode === "line");
         document.getElementById("btn-mode-overview").classList.toggle("active", state.mode === "overview");
       }
 
       function renderBoard() {
-        elLineStage.style.display = "none";
-        elOvStage.classList.remove("active");
-
-        if (state.mode === "line") {
-          elLineStage.style.display = "block";
-          renderLineMode();
-        } else {
-          elOvStage.classList.add("active");
-          renderOverviewPage();
-        }
+        elLineStage.style.display = state.mode === "line" ? "block" : "none";
+        elOvStage.classList.toggle("active", state.mode !== "line");
+        if (state.mode === "line") renderLineMode();
+        else renderOverviewPage();
       }
 
       function getVerbStemLabel(word) {
         if (word.stem) return word.stem;
-        if (typeof word.pos === "string" && word.pos.startsWith("verb")) {
-          if (word.pos === "verb_niphal") return "Niph.";
-          if (word.pos === "verb_piel_hiphil") return "Piel/Hiph.";
-          return "Qal";
-        }
-        return "";
+        return (typeof word.pos === "string" && word.pos.startsWith("verb")) ? "Qal" : "";
       }
 
-      function formatZhByCommaBoundary(zhStr) {
-        if (!zhStr) return "";
-        const parts = String(zhStr).match(/[^、，；;]+[、，；;]?/g) || [zhStr];
-        return parts.map(p => '<span class="zh-chunk">' + p + '</span>').join("");
-      }
-
-      function formatHeAltDisplay(heAltArr) {
-        if (!Array.isArray(heAltArr) || heAltArr.length === 0) return "";
-        const joined = heAltArr.join(" / ");
-        const hasChinesePrefix = /[\u4e00-\u9fff]/.test(joined);
-        return (hasChinesePrefix ? "" : "亦作 ") +
-          '<span style="font-family:\'SBL Hebrew\',\'Ezra SIL\',serif;font-size:1.15em;font-weight:700;">' + joined + '</span>';
-      }
-
-      function createCard(word, side) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "word-card";
-        btn.dataset.id = word.id;
-        btn.dataset.side = side;
-
-        const stemLabel = getVerbStemLabel(word);
-        if (side === "he" && stemLabel) {
-          const badge = document.createElement("span");
-          badge.className = "stem-badge" + (stemLabel !== "Qal" ? " stem-derived" : "");
-          badge.textContent = stemLabel;
-          btn.appendChild(badge);
-        }
-
-        if (side === "he" && typeof word.freq === "number") {
-          const freqBadge = document.createElement("span");
-          freqBadge.className = "freq-badge" + (state.showFreq ? "" : " hidden");
-          freqBadge.textContent = word.freq + "次";
-          btn.appendChild(freqBadge);
-        }
-
+      function populateCardContent(btn, word, side) {
+        btn.innerHTML = "";
         if (side === "he") {
+          const stemLabel = getVerbStemLabel(word);
+          if (stemLabel) {
+            const badge = document.createElement("span");
+            badge.className = "stem-badge" + (stemLabel !== "Qal" ? " stem-derived" : "");
+            badge.textContent = stemLabel;
+            btn.appendChild(badge);
+          }
+          if (typeof word.freq === "number") {
+            const freqBadge = document.createElement("span");
+            freqBadge.className = "freq-badge";
+            freqBadge.textContent = word.freq + "次";
+            btn.appendChild(freqBadge);
+          }
           const heEl = document.createElement("span");
           heEl.className = "hebrew-text";
           heEl.textContent = word.he;
@@ -1804,27 +1211,26 @@
             heAltEl.innerHTML = formatHeAltDisplay(word.he_alt);
             btn.appendChild(heAltEl);
           }
-
           const trEl = document.createElement("span");
-          trEl.className = "translit-text" + (state.showTranslit ? "" : " hidden");
+          trEl.className = "translit-text";
           trEl.textContent = word.tr;
           btn.appendChild(trEl);
         } else {
           const zhEl = document.createElement("span");
           const zhLen = (word.zh || "").length;
-          zhEl.className = "zh-text" + (zhLen >= 26 ? " zh-xlong" : (zhLen >= 16 ? " zh-long" : ""));
+          zhEl.className = "zh-text" + (zhLen >= 34 ? " zh-xxlong" : (zhLen >= 24 ? " zh-xlong" : (zhLen >= 15 ? " zh-long" : "")));
           zhEl.innerHTML = formatZhByCommaBoundary(word.zh);
           btn.appendChild(zhEl);
         }
+      }
 
-        if (state.matchedIds.has(word.id)) {
-          btn.classList.add("matched");
-        }
-
-        btn.addEventListener("click", function () {
-          onCardTap(btn, word, side);
-        });
-
+      function createCard(word, side) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "word-card" + (state.matchedIds.has(word.id) ? " matched" : "");
+        btn.dataset.id = word.id;
+        btn.dataset.side = side;
+        populateCardContent(btn, word, side);
         return btn;
       }
 
@@ -1835,10 +1241,25 @@
 
         elColHebrew.innerHTML = "";
         elColChinese.innerHTML = "";
+        state.heCardEls.clear();
+        state.zhCardEls.clear();
 
-        shuffle(state.currentWords).forEach(w => elColHebrew.appendChild(createCard(w, "he")));
-        shuffle(state.currentWords).forEach(w => elColChinese.appendChild(createCard(w, "zh")));
+        const fragHe = document.createDocumentFragment();
+        const fragZh = document.createDocumentFragment();
 
+        shuffle(state.currentWords).forEach(w => {
+          const c = createCard(w, "he");
+          state.heCardEls.set(w.id, c);
+          fragHe.appendChild(c);
+        });
+        shuffle(state.currentWords).forEach(w => {
+          const c = createCard(w, "zh");
+          state.zhCardEls.set(w.id, c);
+          fragZh.appendChild(c);
+        });
+
+        elColHebrew.appendChild(fragHe);
+        elColChinese.appendChild(fragZh);
         requestAnimationFrame(() => drawLines(null));
       }
 
@@ -1854,7 +1275,6 @@
 
         const start = state.ovPage * OVERVIEW_PAGE_SIZE;
         const pageItems = pool.slice(start, start + OVERVIEW_PAGE_SIZE);
-
         const masteredInPool = pool.filter(w => {
           const r = state.statsMap[w.id];
           return r && (r.right_count || 0) > 0 && getRiskScore(w.id) <= 0;
@@ -1866,6 +1286,7 @@
           "第 " + (state.ovPage + 1) + " / " + totalPages + " 頁（共 " + pool.length + " 詞｜已熟練 " + masteredInPool + " 詞）";
 
         elOvGrid.innerHTML = "";
+        const frag = document.createDocumentFragment();
         pageItems.forEach(w => {
           const item = document.createElement("div");
           const rec = state.statsMap[w.id];
@@ -1875,35 +1296,30 @@
           const heAltHtml = formatHeAltDisplay(w.he_alt);
           const stemLabel = getVerbStemLabel(w);
           const stemPart = stemLabel ? (" · " + stemLabel) : "";
-          const freqHtml = (typeof w.freq === "number")
-            ? ('<span class="overview-freq' + (state.showFreq ? '' : ' hidden') + '">第' + w.ch + '章' + stemPart + ' · ' + w.freq + '次</span>')
-            : ('<span class="overview-freq' + (state.showFreq ? '' : ' hidden') + '">第' + w.ch + '章' + stemPart + '</span>');
+          const freqPart = typeof w.freq === "number" ? (" · " + w.freq + "次") : "";
 
           item.innerHTML =
             '<div class="overview-he-box">' +
               '<div class="overview-he-top">' +
                 '<span class="overview-he">' + w.he + '</span>' +
-                '<span class="overview-tr' + (state.showTranslit ? '' : ' hidden') + '">' + w.tr + '</span>' +
+                '<span class="overview-tr">' + w.tr + '</span>' +
               '</div>' +
               (heAltHtml ? '<div class="overview-alt">' + heAltHtml + '</div>' : '') +
-              freqHtml +
+              '<span class="overview-freq">第' + w.ch + '章' + stemPart + freqPart + '</span>' +
             '</div>' +
             '<div class="overview-zh-box">' +
               '<div class="overview-zh">' + formatZhByCommaBoundary(w.zh) + '</div>' +
             '</div>';
-          elOvGrid.appendChild(item);
+          frag.appendChild(item);
         });
+        elOvGrid.appendChild(frag);
       }
 
-      function isSemanticMatch(wordA, wordB) {
-        if (wordA.id === wordB.id) return true;
-        const meaningsA = new Set([wordA.zh, ...(wordA.zh_alt || [])].map(s => s.trim()).filter(Boolean));
-        const meaningsB = [wordB.zh, ...(wordB.zh_alt || [])].map(s => s.trim()).filter(Boolean);
-        return meaningsB.some(m => meaningsA.has(m));
-      }
-
-      function onCardTap(el, word, side) {
-        if (state.locked || state.matchedIds.has(word.id)) return;
+      function onCardTap(el) {
+        const wordId = el.dataset.id;
+        const side = el.dataset.side;
+        const word = state.vocabMap.get(wordId);
+        if (!word || state.locked || state.matchedIds.has(wordId)) return;
 
         if (state.selected && state.selected.el === el) {
           el.classList.remove("selected");
@@ -1911,35 +1327,50 @@
           return;
         }
 
-        if (!state.selected) {
-          state.selected = { id: word.id, word: word, side: side, el: el };
-          el.classList.add("selected");
-          return;
-        }
-
-        if (state.selected.side === side) {
-          state.selected.el.classList.remove("selected");
-          state.selected = { id: word.id, word: word, side: side, el: el };
+        if (!state.selected || state.selected.side === side) {
+          if (state.selected) state.selected.el.classList.remove("selected");
+          state.selected = { id: wordId, word: word, side: side, el: el };
           el.classList.add("selected");
           return;
         }
 
         const first = state.selected;
-        const second = { id: word.id, word: word, side: side, el: el };
+        const second = { id: wordId, word: word, side: side, el: el };
+        const heEntry = first.side === "he" ? first : second;
+        let zhEntry = first.side === "zh" ? first : second;
 
-        if (first.id === second.id) {
-          handleMatch(first, second);
-        } else if (isSemanticMatch(first.word, second.word)) {
+        if (heEntry.id === zhEntry.id) {
+          handleMatch(heEntry, zhEntry);
+          return;
+        }
+
+        // 同中文釋義自動換綁配對（如第 3 章 אֱלֹהִים 與 אֵל 皆為「上帝、神」）：點任一張同文右卡皆直接成功，不盲猜
+        if (heEntry.word.zh.trim() === zhEntry.word.zh.trim() && !state.matchedIds.has(zhEntry.id)) {
+          const otherZhEl = state.zhCardEls.get(heEntry.id);
+          if (otherZhEl && otherZhEl !== zhEntry.el) {
+            const oldZhId = zhEntry.id;
+            const targetId = heEntry.id;
+            zhEntry.el.dataset.id = targetId;
+            otherZhEl.dataset.id = oldZhId;
+            state.zhCardEls.set(targetId, zhEntry.el);
+            state.zhCardEls.set(oldZhId, otherZhEl);
+            zhEntry = { id: targetId, word: heEntry.word, side: "zh", el: zhEntry.el };
+            handleMatch(heEntry, zhEntry);
+            return;
+          }
+        }
+
+        if (isSemanticMatch(heEntry.word, zhEntry.word)) {
           first.el.classList.remove("selected");
           state.selected = null;
-          showToast("中文釋義重疊，請改配對該詞的專屬卡！");
+          showToast("中文釋義相近，請改配對該詞的專屬卡！（不扣分）");
         } else {
-          handleMismatch(first, second);
+          handleMismatch(heEntry, zhEntry, first);
         }
       }
 
-      function handleMatch(first, second) {
-        const wordId = first.id;
+      function handleMatch(heEntry, zhEntry) {
+        const wordId = heEntry.id;
         state.matchedIds.add(wordId);
         state.selected = null;
 
@@ -1949,14 +1380,15 @@
           rec.risk_points = Math.max(0, Number(((rec.risk_points || 0) - 0.5).toFixed(2)));
         }
 
-        if (!state.deck.completedWordIds.includes(wordId)) {
+        const isDeckTarget = !state.distractorIds.has(wordId) && state.deck.totalWordIds.includes(wordId);
+        if (isDeckTarget && !state.deck.completedWordIds.includes(wordId)) {
           state.deck.completedWordIds.push(wordId);
         }
 
-        first.el.classList.remove("selected");
-        second.el.classList.remove("selected");
-        first.el.classList.add("matched");
-        second.el.classList.add("matched");
+        heEntry.el.classList.remove("selected");
+        zhEntry.el.classList.remove("selected");
+        heEntry.el.classList.add("matched");
+        zhEntry.el.classList.add("matched");
 
         if (state.mode === "line") {
           state.connections.push(wordId);
@@ -1968,115 +1400,111 @@
         if (state.matchedIds.size === state.currentWords.length) {
           stopTimer();
           state.deck.passSeconds = (state.deck.passSeconds || 0) + state.seconds;
-          saveStorage();
+          saveStorage(true);
           updateChapterBadges();
           setTimeout(openCompleteBanner, 260);
         } else {
-          saveStorage();
+          saveStorage(false);
         }
       }
 
-      function handleMismatch(first, second) {
+      // 精準歸屬失誤：只對受測希伯來文單詞（或錯題重練中的目標詞）計入錯題，避免被誤點的另一張中文卡無辜躺槍扣分
+      function handleMismatch(heEntry, zhEntry, firstSelected) {
         state.locked = true;
         state.roundMistakes += 1;
         state.deck.passMistakes = (state.deck.passMistakes || 0) + 1;
         const nowIso = new Date().toISOString();
 
-        state.roundWrongIds.add(first.id);
-        state.roundWrongIds.add(second.id);
+        const primaryId = (state.distractorIds.has(heEntry.id) && !state.distractorIds.has(zhEntry.id))
+          ? zhEntry.id
+          : heEntry.id;
+        const secondaryId = primaryId === heEntry.id ? zhEntry.id : heEntry.id;
 
-        const boardIds = new Set(state.currentWords.map(w => w.id));
-        [first.id, second.id].forEach(id => {
-          if (boardIds.has(id) && !state.deck.passWrongIds.includes(id)) {
-            state.deck.passWrongIds.push(id);
-          }
-        });
-
-        const recA = ensureStatRecord(first.id);
-        recA.wrong_count = (recA.wrong_count || 0) + 1;
-        recA.risk_points = Math.min(6, Number(((recA.risk_points || 0) + 1).toFixed(2)));
-        recA.last_wrong_at = nowIso;
-        if (!recA.confused_with.includes(second.id)) recA.confused_with.push(second.id);
-
-        const recB = ensureStatRecord(second.id);
-        recB.wrong_count = (recB.wrong_count || 0) + 1;
-        recB.risk_points = Math.min(6, Number(((recB.risk_points || 0) + 1).toFixed(2)));
-        recB.last_wrong_at = nowIso;
-        if (!recB.confused_with.includes(first.id)) recB.confused_with.push(first.id);
-
-        saveStorage();
-
-        first.el.classList.remove("selected");
-        first.el.classList.add("mismatch");
-        second.el.classList.add("mismatch");
-
-        let tempError = null;
-        if (state.mode === "line") {
-          const heEl = first.side === "he" ? first.el : second.el;
-          const zhEl = first.side === "zh" ? first.el : second.el;
-          tempError = { heEl: heEl, zhEl: zhEl };
-          drawLines(tempError);
+        state.roundWrongIds.add(primaryId);
+        if (!state.distractorIds.has(primaryId) && state.deck.totalWordIds.includes(primaryId) && !state.deck.passWrongIds.includes(primaryId)) {
+          state.deck.passWrongIds.push(primaryId);
         }
 
-        setTimeout(() => {
-          first.el.classList.remove("mismatch");
-          second.el.classList.remove("mismatch");
+        const recPrimary = ensureStatRecord(primaryId);
+        recPrimary.wrong_count = (recPrimary.wrong_count || 0) + 1;
+        recPrimary.risk_points = Math.min(6, Number(((recPrimary.risk_points || 0) + 1).toFixed(2)));
+        recPrimary.last_wrong_at = nowIso;
+        if (!recPrimary.confused_with.includes(secondaryId)) recPrimary.confused_with.push(secondaryId);
+
+        saveStorage(false);
+
+        firstSelected.el.classList.remove("selected");
+        heEntry.el.classList.add("mismatch");
+        zhEntry.el.classList.add("mismatch");
+
+        if (state.mode === "line") {
+          drawLines({ heEl: heEntry.el, zhEl: zhEntry.el });
+        }
+
+        clearMismatchTimer();
+        state.mismatchTimerId = setTimeout(() => {
+          state.mismatchTimerId = null;
+          heEntry.el.classList.remove("mismatch");
+          zhEntry.el.classList.remove("mismatch");
           state.selected = null;
           state.locked = false;
           if (state.mode === "line") drawLines(null);
         }, 420);
       }
 
+      // 讀寫分離批次繪製 SVG 曲線，零 Layout Thrashing，並共用 <marker> 端點
       function drawLines(tempError) {
         if (state.mode !== "line") return;
-        elLineSvg.innerHTML = "";
         const box = elLineStage.getBoundingClientRect();
         if (box.width === 0 || box.height === 0) return;
 
+        const specs = [];
         state.connections.forEach(wordId => {
-          const heEl = elLineStage.querySelector('[data-side="he"][data-id="' + wordId + '"]');
-          const zhEl = elLineStage.querySelector('[data-side="zh"][data-id="' + wordId + '"]');
-          if (heEl && zhEl) appendCurve(box, heEl, zhEl, "#5E7D91", false);
+          const heEl = state.heCardEls.get(wordId);
+          const zhEl = state.zhCardEls.get(wordId);
+          if (heEl && zhEl) {
+            specs.push({ l: heEl.getBoundingClientRect(), r: zhEl.getBoundingClientRect(), err: false });
+          }
         });
-
         if (tempError && tempError.heEl && tempError.zhEl) {
-          appendCurve(box, tempError.heEl, tempError.zhEl, "#B97A72", true);
+          specs.push({ l: tempError.heEl.getBoundingClientRect(), r: tempError.zhEl.getBoundingClientRect(), err: true });
         }
+
+        elLinePaths.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        specs.forEach(({ l, r, err }) => {
+          const x1 = l.right - box.left;
+          const y1 = l.top + l.height / 2 - box.top;
+          const x2 = r.left - box.left;
+          const y2 = r.top + r.height / 2 - box.top;
+          const dx = Math.abs(x2 - x1) * 0.45;
+          const d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", d);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", err ? "#B97A72" : "#5E7D91");
+          path.setAttribute("stroke-width", "3");
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("marker-start", err ? "url(#dot-err)" : "url(#dot-ok)");
+          path.setAttribute("marker-end", err ? "url(#dot-err)" : "url(#dot-ok)");
+          if (err) path.setAttribute("stroke-dasharray", "5 4");
+          frag.appendChild(path);
+        });
+        elLinePaths.appendChild(frag);
       }
 
-      function appendCurve(box, leftEl, rightEl, color, dashed) {
-        const l = leftEl.getBoundingClientRect();
-        const r = rightEl.getBoundingClientRect();
-        const x1 = l.right - box.left;
-        const y1 = l.top + l.height / 2 - box.top;
-        const x2 = r.left - box.left;
-        const y2 = r.top + r.height / 2 - box.top;
-        const dx = Math.abs(x2 - x1) * 0.45;
-        const d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
-
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", d);
-        path.setAttribute("fill", "none");
-        path.setAttribute("stroke", color);
-        path.setAttribute("stroke-width", "3");
-        path.setAttribute("stroke-linecap", "round");
-        if (dashed) path.setAttribute("stroke-dasharray", "5 4");
-
-        const c1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c1.setAttribute("cx", String(x1));
-        c1.setAttribute("cy", String(y1));
-        c1.setAttribute("r", "4");
-        c1.setAttribute("fill", color);
-
-        const c2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c2.setAttribute("cx", String(x2));
-        c2.setAttribute("cy", String(y2));
-        c2.setAttribute("r", "4");
-        c2.setAttribute("fill", color);
-
-        elLineSvg.appendChild(path);
-        elLineSvg.appendChild(c1);
-        elLineSvg.appendChild(c2);
+      function renderWrongChips(wordIds) {
+        const chipsBox = document.getElementById("complete-wrong-chips");
+        chipsBox.innerHTML = "";
+        wordIds.forEach(id => {
+          const w = state.vocabMap.get(id);
+          if (!w) return;
+          const chip = document.createElement("span");
+          chip.className = "wrong-pill";
+          chip.innerHTML = '<span class="wrong-pill-he">' + w.he + '</span><span>' + w.zh + '</span>';
+          chipsBox.appendChild(chip);
+        });
       }
 
       function openCompleteBanner() {
@@ -2086,7 +1514,6 @@
         const perfectRow = document.getElementById("complete-perfect-row");
         const wrongRow = document.getElementById("complete-wrong-row");
         const wrongLabel = document.getElementById("complete-wrong-label");
-        const chipsBox = document.getElementById("complete-wrong-chips");
         const btnWrong = document.getElementById("btn-banner-wrong");
         const btnScope = document.getElementById("btn-banner-scope");
         const btnNext = document.getElementById("btn-banner-next");
@@ -2107,18 +1534,11 @@
           btnScope.style.display = "none";
           btnNext.textContent = "繼續下一組（剩 " + remainingCount + " 詞）→";
 
-          if (state.roundWrongIds.size > 0) {
+          const subWrong = Array.from(state.roundWrongIds);
+          if (subWrong.length > 0) {
             wrongRow.classList.add("show");
             wrongLabel.textContent = "本組曾錯：";
-            chipsBox.innerHTML = "";
-            state.roundWrongIds.forEach(id => {
-              const w = state.vocabMap.get(id);
-              if (!w) return;
-              const chip = document.createElement("span");
-              chip.className = "wrong-pill";
-              chip.innerHTML = '<span class="wrong-pill-he">' + w.he + '</span><span>' + w.zh + '</span>';
-              chipsBox.appendChild(chip);
-            });
+            renderWrongChips(subWrong);
           } else {
             wrongRow.classList.remove("show");
           }
@@ -2127,13 +1547,9 @@
           const cleanCount = Math.max(0, totalDeck - passWrongCount);
           const accPct = totalDeck > 0 ? Math.round((cleanCount / totalDeck) * 100) : 100;
 
-          if (wasMistakeRetry) {
-            titleEl.textContent = passWrongCount === 0
-              ? "🏆 太棒了！本輪錯題已全數消滅！"
-              : ("✓ 錯題重練完成！（剩 " + passWrongCount + " 詞待加強）");
-          } else {
-            titleEl.textContent = "🎉 本範圍 " + totalDeck + " 詞已全部連完一輪！";
-          }
+          titleEl.textContent = wasMistakeRetry
+            ? (passWrongCount === 0 ? "🏆 太棒了！本輪錯題已全數消滅！" : ("✓ 錯題重練完成！（剩 " + passWrongCount + " 詞待加強）"))
+            : ("🎉 本範圍 " + totalDeck + " 詞已全部連完一輪！");
 
           statsEl.textContent =
             "總耗時 " + formatDuration(state.deck.passSeconds || state.seconds) +
@@ -2143,15 +1559,7 @@
             perfectRow.classList.remove("show");
             wrongRow.classList.add("show");
             wrongLabel.textContent = "本輪錯題 (" + passWrongCount + "詞)：";
-            chipsBox.innerHTML = "";
-            state.deck.passWrongIds.forEach(id => {
-              const w = state.vocabMap.get(id);
-              if (!w) return;
-              const chip = document.createElement("span");
-              chip.className = "wrong-pill";
-              chip.innerHTML = '<span class="wrong-pill-he">' + w.he + '</span><span>' + w.zh + '</span>';
-              chipsBox.appendChild(chip);
-            });
+            renderWrongChips(state.deck.passWrongIds);
             btnWrong.style.display = "inline-flex";
             btnWrong.textContent = "🎯 只重練本輪錯題 (" + passWrongCount + " 詞)";
             btnScope.style.display = "none";
@@ -2182,6 +1590,7 @@
           return;
         }
 
+        const frag = document.createDocumentFragment();
         ranked.forEach(({ word, score, rec }) => {
           const row = document.createElement("div");
           row.className = "risk-row";
@@ -2202,8 +1611,9 @@
               '<strong style="color:var(--accent-terracotta);">再對 ' + neededClean + ' 次消除</strong>（錯' + (rec.wrong_count || 0) + '/對' + (rec.right_count || 0) + '）' +
               (confusedNames ? '<br/>易混淆：' + confusedNames : '') +
             '</div>';
-          listEl.appendChild(row);
+          frag.appendChild(row);
         });
+        listEl.appendChild(frag);
       }
 
       function applyScopeFromModal(forceResetDeck) {
@@ -2218,35 +1628,90 @@
         return true;
       }
 
+      // 背景比對 hash 發現 vocab.json 內容變更時，平滑熱更新畫面且不中斷作答中的進度
+      function hotRefreshBoardAfterVocabSync() {
+        buildFilterModalUI();
+        updateHeaderStats();
+        if (state.mode === "overview") {
+          renderOverviewPage();
+          return;
+        }
+        if (state.matchedIds.size === 0 && !state.selected) {
+          const refreshed = state.currentWords.map(w => state.vocabMap.get(w.id)).filter(Boolean);
+          if (refreshed.length === state.currentWords.length && refreshed.length > 0) {
+            state.currentWords = refreshed;
+            renderLineMode();
+          } else {
+            startNewRound(false);
+          }
+          return;
+        }
+        state.currentWords = state.currentWords.map(w => state.vocabMap.get(w.id) || w);
+        if (state.selected && state.vocabMap.has(state.selected.id)) {
+          state.selected.word = state.vocabMap.get(state.selected.id);
+        }
+        state.heCardEls.forEach((btn, id) => {
+          const w = state.vocabMap.get(id);
+          if (w && !state.matchedIds.has(id)) populateCardContent(btn, w, "he");
+        });
+        state.zhCardEls.forEach((btn, id) => {
+          const w = state.vocabMap.get(id);
+          if (w && !state.matchedIds.has(id)) populateCardContent(btn, w, "zh");
+        });
+        requestAnimationFrame(() => drawLines(null));
+      }
+
       function initEvents() {
+        window.addEventListener("pagehide", flushStorageSync);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") flushStorageSync();
+        });
+
+        // 事件委派：左右欄卡片點擊
+        function handleColumnClick(e) {
+          const card = e.target.closest(".word-card");
+          if (card) onCardTap(card);
+        }
+        elColHebrew.addEventListener("click", handleColumnClick);
+        elColChinese.addEventListener("click", handleColumnClick);
+
+        // 事件委派：統一關閉彈窗與背景點擊
+        document.addEventListener("click", function (e) {
+          const closeBtn = e.target.closest("[data-close-modal]");
+          if (closeBtn) {
+            document.getElementById(closeBtn.dataset.closeModal).classList.remove("show");
+            return;
+          }
+          if (e.target.classList.contains("modal-backdrop")) {
+            if (e.target.id === "filter-popover") applyScopeFromModal(false);
+            else e.target.classList.remove("show");
+          }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            document.querySelectorAll(".modal-backdrop.show").forEach(m => m.classList.remove("show"));
+          }
+        });
+
         const filterPopover = document.getElementById("filter-popover");
         elScopeTrigger.addEventListener("click", function () {
           syncFilterModalState();
           filterPopover.classList.add("show");
         });
-        document.getElementById("btn-close-filter").addEventListener("click", function () {
-          filterPopover.classList.remove("show");
-        });
-        filterPopover.addEventListener("click", function (e) {
-          if (e.target === filterPopover) {
-            applyScopeFromModal(false);
-          }
-        });
-        document.getElementById("btn-apply-filter").addEventListener("click", function () {
-          applyScopeFromModal(false);
-        });
+        document.getElementById("btn-apply-filter").addEventListener("click", () => applyScopeFromModal(false));
         document.getElementById("btn-reset-pass").addEventListener("click", function () {
-          if (applyScopeFromModal(true)) {
-            showToast("已重新洗牌，從第 1 組開始新的一輪！");
-          }
+          if (applyScopeFromModal(true)) showToast("已重新洗牌，從第 1 組開始新的一輪！");
         });
 
-        const PRESET_MAP = {
-          ch03_12: ["3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
-          ch13_18: ["13", "14", "15", "16", "17", "18"],
-          ch19_25: ["19", "20", "21", "22", "23", "24", "25"],
-          ch26_35: ["26", "27", "28", "29", "30", "31", "32", "33", "34", "35"]
-        };
+        document.getElementById("chapter-checkbox-grid").addEventListener("click", function (e) {
+          const item = e.target.closest(".ch-checkbox-item");
+          if (!item) return;
+          const key = item.dataset.ch;
+          state.wrongPriorityOnly = false;
+          if (state.selectedChapters.has(key)) state.selectedChapters.delete(key);
+          else state.selectedChapters.add(key);
+          syncFilterModalState();
+        });
 
         document.querySelectorAll("[data-preset]").forEach(btn => {
           btn.addEventListener("click", function () {
@@ -2255,17 +1720,15 @@
               state.wrongPriorityOnly = false;
               state.selectedChapters.clear();
               state.allChapters.forEach(k => state.selectedChapters.add(k));
-            } else if (PRESET_MAP[preset]) {
+            } else if (PRESETS[preset]) {
               state.wrongPriorityOnly = false;
               state.selectedChapters.clear();
-              PRESET_MAP[preset].forEach(k => {
+              PRESETS[preset].forEach(k => {
                 if (state.allChapters.includes(k)) state.selectedChapters.add(k);
               });
             } else if (preset === "wrong_priority") {
               state.wrongPriorityOnly = !state.wrongPriorityOnly;
-              if (state.selectedChapters.size === 0) {
-                state.allChapters.forEach(k => state.selectedChapters.add(k));
-              }
+              if (state.selectedChapters.size === 0) state.allChapters.forEach(k => state.selectedChapters.add(k));
             } else if (preset === "clear") {
               state.wrongPriorityOnly = false;
               state.selectedChapters.clear();
@@ -2274,53 +1737,40 @@
           });
         });
 
-        const freqSlider = document.getElementById("input-freq-slider");
-        const freqNum = document.getElementById("input-freq-number");
-        freqSlider.addEventListener("input", function (e) {
+        document.getElementById("input-freq-slider").addEventListener("input", function (e) {
           state.minFreq = Math.max(0, Number(e.target.value) || 0);
           syncFilterModalState();
         });
-        freqNum.addEventListener("input", function (e) {
+        document.getElementById("input-freq-number").addEventListener("input", function (e) {
           state.minFreq = Math.max(0, Number(e.target.value) || 0);
           syncFilterModalState();
         });
-        document.querySelectorAll("#freq-quick-chips .preset-chip").forEach(chip => {
-          chip.addEventListener("click", function () {
-            state.minFreq = Number(chip.dataset.freq) || 0;
-            syncFilterModalState();
-          });
+        document.getElementById("freq-quick-chips").addEventListener("click", function (e) {
+          const chip = e.target.closest("[data-freq]");
+          if (!chip) return;
+          state.minFreq = Number(chip.dataset.freq) || 0;
+          syncFilterModalState();
         });
-
-        const btnLine = document.getElementById("btn-mode-line");
-        const btnOv = document.getElementById("btn-mode-overview");
 
         function setMode(mode) {
           state.mode = mode;
           syncToggleUI();
           startNewRound(false);
         }
-
-        btnLine.addEventListener("click", () => setMode("line"));
-        btnOv.addEventListener("click", () => setMode("overview"));
+        document.getElementById("btn-mode-line").addEventListener("click", () => setMode("line"));
+        document.getElementById("btn-mode-overview").addEventListener("click", () => setMode("overview"));
 
         document.getElementById("btn-translit").addEventListener("click", function () {
           state.showTranslit = !state.showTranslit;
           syncToggleUI();
-          saveStorage();
-          document.querySelectorAll(".translit-text, .overview-tr").forEach(el => {
-            el.classList.toggle("hidden", !state.showTranslit);
-          });
+          saveStorage(false);
           if (state.mode === "line") requestAnimationFrame(() => drawLines(null));
         });
 
         document.getElementById("btn-freq-toggle").addEventListener("click", function () {
           state.showFreq = !state.showFreq;
           syncToggleUI();
-          saveStorage();
-          document.querySelectorAll(".freq-badge, .overview-freq").forEach(el => {
-            el.classList.toggle("hidden", !state.showFreq);
-          });
-          if (state.mode === "line") requestAnimationFrame(() => drawLines(null));
+          saveStorage(false);
         });
 
         document.getElementById("btn-next-round").addEventListener("click", function () {
@@ -2329,11 +1779,10 @@
             renderOverviewPage();
             return;
           }
-          // 若本組尚有未配對單詞便按「下一組」，將未配對單詞移至本輪牌組尾端稍後再考
           const doneSet = new Set(state.deck.completedWordIds);
           const skippedOnBoard = state.currentWords
             .map(w => w.id)
-            .filter(id => !doneSet.has(id));
+            .filter(id => !state.distractorIds.has(id) && !doneSet.has(id));
           if (skippedOnBoard.length > 0 && state.deck.totalWordIds.length > skippedOnBoard.length) {
             const skipSet = new Set(skippedOnBoard);
             state.deck.totalWordIds = state.deck.totalWordIds
@@ -2343,14 +1792,8 @@
           startNewRound(false);
         });
 
-        document.getElementById("btn-ov-prev").addEventListener("click", function () {
-          state.ovPage -= 1;
-          renderOverviewPage();
-        });
-        document.getElementById("btn-ov-next").addEventListener("click", function () {
-          state.ovPage += 1;
-          renderOverviewPage();
-        });
+        document.getElementById("btn-ov-prev").addEventListener("click", () => { state.ovPage -= 1; renderOverviewPage(); });
+        document.getElementById("btn-ov-next").addEventListener("click", () => { state.ovPage += 1; renderOverviewPage(); });
 
         document.getElementById("btn-banner-next").addEventListener("click", function () {
           const isPassComplete = state.deck.completedWordIds.length >= state.deck.totalWordIds.length;
@@ -2377,7 +1820,7 @@
             passMistakes: 0,
             passSeconds: 0
           };
-          saveStorage();
+          saveStorage(true);
           startNewRound(false);
         });
 
@@ -2387,14 +1830,9 @@
           filterPopover.classList.add("show");
         });
 
-        const modal = document.getElementById("data-modal");
         document.getElementById("btn-data-modal").addEventListener("click", function () {
           renderRiskModal();
-          modal.classList.add("show");
-        });
-        document.getElementById("btn-close-modal").addEventListener("click", () => modal.classList.remove("show"));
-        modal.addEventListener("click", function (e) {
-          if (e.target === modal) modal.classList.remove("show");
+          document.getElementById("data-modal").classList.add("show");
         });
 
         const fbModal = document.getElementById("feedback-modal");
@@ -2402,14 +1840,23 @@
         const fbTypeSelect = document.getElementById("fb-type");
         const fbMsgInput = document.getElementById("fb-message");
         const fbAuthorInput = document.getElementById("fb-author");
+        let cachedAllGroup = null;
 
         function populateFeedbackWords() {
-          fbWordSelect.innerHTML = "";
-          const optGeneral = document.createElement("option");
-          optGeneral.value = "一般建議（非特定單詞）";
-          optGeneral.textContent = "一般建議（非特定單詞）";
-          fbWordSelect.appendChild(optGeneral);
+          const vocabKey = String(state.vocabulary.length);
+          if (!cachedAllGroup || state.fbOptionsBuiltHash !== vocabKey) {
+            cachedAllGroup = document.createElement("optgroup");
+            cachedAllGroup.label = "全部單詞列表（依章節）";
+            state.vocabulary.forEach(w => {
+              const opt = document.createElement("option");
+              opt.value = "第" + w.ch + "章 " + w.he + " (" + w.tr + ") " + w.zh + " [" + w.id + "]";
+              opt.textContent = "第" + w.ch + "章｜" + w.he + " (" + w.tr + ") — " + w.zh;
+              cachedAllGroup.appendChild(opt);
+            });
+            state.fbOptionsBuiltHash = vocabKey;
+          }
 
+          fbWordSelect.innerHTML = '<option value="一般建議（非特定單詞）">一般建議（非特定單詞）</option>';
           if (state.currentWords && state.currentWords.length > 0) {
             const grpCurrent = document.createElement("optgroup");
             grpCurrent.label = "目前畫面上的題目單詞";
@@ -2421,58 +1868,37 @@
             });
             fbWordSelect.appendChild(grpCurrent);
           }
-
-          const grpAll = document.createElement("optgroup");
-          grpAll.label = "全部單詞列表（依章節）";
-          state.vocabulary.forEach(w => {
-            const opt = document.createElement("option");
-            opt.value = "第" + w.ch + "章 " + w.he + " (" + w.tr + ") " + w.zh + " [" + w.id + "]";
-            opt.textContent = "第" + w.ch + "章｜" + w.he + " (" + w.tr + ") — " + w.zh;
-            grpAll.appendChild(opt);
-          });
-          fbWordSelect.appendChild(grpAll);
+          fbWordSelect.appendChild(cachedAllGroup.cloneNode(true));
         }
 
         document.getElementById("btn-feedback-modal").addEventListener("click", function () {
           populateFeedbackWords();
           fbModal.classList.add("show");
         });
-        document.getElementById("btn-close-feedback").addEventListener("click", () => fbModal.classList.remove("show"));
-        fbModal.addEventListener("click", function (e) {
-          if (e.target === fbModal) fbModal.classList.remove("show");
-        });
 
         function buildFormattedFeedbackText() {
-          const typeVal = fbTypeSelect.value;
-          const wordVal = fbWordSelect.value;
-          const msgVal = fbMsgInput.value.trim();
-          const authorVal = fbAuthorInput.value.trim() || "匿名同學";
           return "【希伯來文單詞連連看｜回饋與勘誤】\n" +
-            "・類型：" + typeVal + "\n" +
-            "・單詞：" + wordVal + "\n" +
-            "・內容：" + msgVal + "\n" +
-            "・回饋者：" + authorVal;
+            "・類型：" + fbTypeSelect.value + "\n" +
+            "・單詞：" + fbWordSelect.value + "\n" +
+            "・內容：" + fbMsgInput.value.trim() + "\n" +
+            "・回饋者：" + (fbAuthorInput.value.trim() || "匿名同學");
         }
 
         document.getElementById("btn-fb-copy-line").addEventListener("click", async function () {
-          const msgVal = fbMsgInput.value.trim();
-          if (!msgVal) {
+          if (!fbMsgInput.value.trim()) {
             showToast("請先填寫回饋與勘誤內容！");
             fbMsgInput.focus();
             return;
           }
-          const formatted = buildFormattedFeedbackText();
           try {
-            await navigator.clipboard.writeText(formatted);
+            await navigator.clipboard.writeText(buildFormattedFeedbackText());
             showToast("已複製回饋文字！請直接貼到 LINE 傳給 Mirriam Fu");
           } catch (e) {
             showToast("複製完成！請貼到 LINE 傳給 Mirriam Fu");
           }
         });
 
-        const FEEDBACK_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbynNhYqNYkAYO8ASjS54ENf4uljpCXKEiJ-88D2Ddn42CtY4sLxR0hWx-VFW2y3dQGr7w/exec";
         const btnSubmitSheet = document.getElementById("btn-fb-submit-sheet");
-
         btnSubmitSheet.addEventListener("click", async function () {
           const msgVal = fbMsgInput.value.trim();
           if (!msgVal) {
@@ -2480,24 +1906,20 @@
             fbMsgInput.focus();
             return;
           }
-
-          const payload = {
-            type: fbTypeSelect.value,
-            word: fbWordSelect.value,
-            message: msgVal,
-            author: fbAuthorInput.value.trim() || "匿名"
-          };
-
           const origText = btnSubmitSheet.textContent;
           btnSubmitSheet.disabled = true;
           btnSubmitSheet.textContent = "⏳ 傳送中...";
-
           try {
             await fetch(FEEDBACK_WEBHOOK_URL, {
               method: "POST",
               mode: "no-cors",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify(payload)
+              body: JSON.stringify({
+                type: fbTypeSelect.value,
+                word: fbWordSelect.value,
+                message: msgVal,
+                author: fbAuthorInput.value.trim() || "匿名"
+              })
             });
             showToast("✓ 已成功送出回饋！謝謝您的協助");
             fbMsgInput.value = "";
@@ -2511,27 +1933,12 @@
         });
 
         document.getElementById("btn-export-json").addEventListener("click", function () {
-          const payload = {
-            app: "Biblical Hebrew Vocab Matcher",
-            schema_version: 2,
-            exported_at: new Date().toISOString(),
-            stats: state.statsMap,
-            prefs: {
-              selectedChapters: Array.from(state.selectedChapters),
-              wrongPriorityOnly: state.wrongPriorityOnly,
-              minFreq: state.minFreq,
-              showTranslit: state.showTranslit,
-              showFreq: state.showFreq,
-              mode: state.mode
-            },
-            deck: state.deck
-          };
+          const payload = Object.assign({ app: "Biblical Hebrew Vocab Matcher" }, buildStoragePayload());
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
-          const dateTag = new Date().toISOString().slice(0, 10);
           a.href = url;
-          a.download = "bh_vocab_backup_" + dateTag + ".json";
+          a.download = "bh_vocab_backup_" + new Date().toISOString().slice(0, 10) + ".json";
           a.click();
           URL.revokeObjectURL(url);
           showToast("已下載學習紀錄與設定備份 JSON！");
@@ -2546,25 +1953,18 @@
           reader.onload = function (ev) {
             try {
               const data = JSON.parse(String(ev.target.result));
-              if (!data || typeof data.stats !== "object") {
-                throw new Error("格式不符");
-              }
+              if (!data || typeof data.stats !== "object") throw new Error("格式不符");
               state.statsMap = migrateStatsMap(data.stats);
               if (data.prefs && Array.isArray(data.prefs.selectedChapters)) {
                 state.selectedChapters.clear();
                 data.prefs.selectedChapters.map(String).forEach(k => {
                   if (state.allChapters.includes(k)) state.selectedChapters.add(k);
                 });
-                if (state.selectedChapters.size === 0) {
-                  state.allChapters.forEach(k => state.selectedChapters.add(k));
-                }
+                if (state.selectedChapters.size === 0) state.allChapters.forEach(k => state.selectedChapters.add(k));
               }
-              if (data.deck && Array.isArray(data.deck.totalWordIds)) {
-                state.deck = data.deck;
-              } else {
-                state.deck.scopeKey = "";
-              }
-              saveStorage();
+              if (data.deck && Array.isArray(data.deck.totalWordIds)) state.deck = data.deck;
+              else state.deck.scopeKey = "";
+              saveStorage(true);
               updateChapterBadges();
               renderRiskModal();
               startNewRound(false);
@@ -2578,25 +1978,21 @@
           reader.readAsText(file);
         });
 
-        let resetConfirm = false;
-        let resetTimer = null;
+        let resetConfirm = false, resetTimer = null;
         const btnResetAll = document.getElementById("btn-reset-all");
         btnResetAll.addEventListener("click", function () {
           if (!resetConfirm) {
             resetConfirm = true;
             btnResetAll.textContent = "再按一次確定清除";
             clearTimeout(resetTimer);
-            resetTimer = setTimeout(() => {
-              resetConfirm = false;
-              btnResetAll.textContent = "重設全部紀錄";
-            }, 3000);
+            resetTimer = setTimeout(() => { resetConfirm = false; btnResetAll.textContent = "重設全部紀錄"; }, 3000);
           } else {
             resetConfirm = false;
             btnResetAll.textContent = "重設全部紀錄";
             state.statsMap = {};
             state.deck.scopeKey = "";
             state.deck.customMode = null;
-            saveStorage();
+            saveStorage(true);
             updateChapterBadges();
             renderRiskModal();
             startNewRound(true);
@@ -2604,46 +2000,88 @@
           }
         });
 
-        window.addEventListener("resize", function () {
-          if (state.mode === "line") requestAnimationFrame(() => drawLines(null));
-        });
+        if (window.ResizeObserver) {
+          new ResizeObserver(() => {
+            if (state.mode === "line") requestAnimationFrame(() => drawLines(null));
+          }).observe(elLineStage);
+        } else {
+          window.addEventListener("resize", () => {
+            if (state.mode === "line") requestAnimationFrame(() => drawLines(null));
+          });
+        }
       }
 
+      // Stale-While-Revalidate：本機快取秒開 (<2ms)，背景抓回 vocab.json 後比對「內容 Hash」有變才熱更新（不依賴版號）
       async function bootstrap() {
         loadStorage();
         syncToggleUI();
         initEvents();
 
+        let bootedFromCache = false;
+        let cachedHash = "";
+
+        try {
+          const rawCache = localStorage.getItem(VOCAB_CACHE_KEY);
+          if (rawCache) {
+            const parsedCache = JSON.parse(rawCache);
+            if (parsedCache && typeof parsedCache.raw === "string" && parsedCache.hash) {
+              applyVocabData(JSON.parse(parsedCache.raw));
+              if (state.vocabulary.length > 0) {
+                cachedHash = parsedCache.hash;
+                bootedFromCache = true;
+                elLoading.style.display = "none";
+                buildFilterModalUI();
+                updateHeaderStats();
+                startNewRound(false);
+              }
+            }
+          }
+        } catch (e) {}
+
         try {
           const res = await fetch("./vocab.json", { cache: "no-cache" });
           if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          const rawList = Array.isArray(data) ? data : (data.words || []);
+          const freshRaw = await res.text();
+          const freshHash = hashText(freshRaw);
+          const freshData = JSON.parse(freshRaw);
 
-          state.vocabulary = rawList.filter(item =>
-            item && item.he && item.he.trim() && item.zh && item.zh.trim()
-          );
-          state.vocabMap.clear();
-          state.vocabulary.forEach(w => state.vocabMap.set(w.id, w));
-
-          if (state.vocabulary.length === 0) {
-            elLoading.innerHTML = '<div style="font-weight:700;color:var(--accent-terracotta);">vocab.json 目前沒有已填入內容的單字。</div>';
-            return;
+          if (!bootedFromCache) {
+            applyVocabData(freshData);
+            if (state.vocabulary.length === 0) {
+              elLoading.innerHTML = '<div style="font-weight:700;color:var(--accent-terracotta);">vocab.json 目前沒有已填入內容的單字。</div>';
+              return;
+            }
+            try { localStorage.setItem(VOCAB_CACHE_KEY, JSON.stringify({ hash: freshHash, raw: freshRaw })); } catch (e) {}
+            elLoading.style.display = "none";
+            buildFilterModalUI();
+            updateHeaderStats();
+            startNewRound(false);
+          } else if (freshHash !== cachedHash) {
+            applyVocabData(freshData);
+            try { localStorage.setItem(VOCAB_CACHE_KEY, JSON.stringify({ hash: freshHash, raw: freshRaw })); } catch (e) {}
+            hotRefreshBoardAfterVocabSync();
+            showToast("✨ 偵測到雲端字彙庫內容變更，已自動同步最新單詞！");
           }
-
-          elLoading.style.display = "none";
-          buildFilterModalUI();
-          updateHeaderStats();
-          startNewRound(false);
         } catch (err) {
-          elLoading.innerHTML =
-            '<div style="font-size:15px;font-weight:700;color:var(--accent-terracotta);">無法載入 vocab.json</div>' +
-            '<div style="font-size:12px;color:var(--ink-muted);max-width:420px;line-height:1.6;">' +
-            '錯誤原因：' + err.message + '<br/>' +
-            '瀏覽器基於安全限制，不允許直接雙擊開啟本機 HTML 讀取同資料夾的 JSON 檔。請將 <code>index.html</code> 與 <code>vocab.json</code> 上傳至 GitHub Pages，即可在電腦與手機正常開啟。' +
-            '</div>';
+          if (!bootedFromCache) {
+            elLoading.innerHTML =
+              '<div style="font-size:15px;font-weight:700;color:var(--accent-terracotta);">無法載入 vocab.json</div>' +
+              '<div style="font-size:12px;color:var(--ink-muted);max-width:420px;line-height:1.6;">' +
+              '錯誤原因：' + err.message + '<br/>' +
+              '瀏覽器基於安全限制，不允許直接雙擊開啟本機 HTML 讀取同資料夾的 JSON 檔。請將 <code>index.html</code> 與 <code>vocab.json</code> 上傳至 GitHub Pages，即可在電腦與手機正常開啟。' +
+              '</div>';
+          }
         }
       }
+
+      window.__BH_CORE__ = {
+        hashText: hashText,
+        computeNextBatchSize: computeNextBatchSize,
+        splitZhChunks: splitZhChunks,
+        isSemanticMatch: isSemanticMatch,
+        formatHeAltDisplay: formatHeAltDisplay,
+        getState: () => state
+      };
 
       bootstrap();
     })();
